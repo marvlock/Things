@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 interface HoverCardContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
   handleOpen: () => void
   handleClose: () => void
 }
@@ -97,15 +97,15 @@ const HoverCardTrigger = React.forwardRef<HTMLElement, HoverCardTriggerProps>(
       }
     }, [triggerRef])
 
-    if (asChild && React.isValidElement(children)) {
+    if (asChild && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)) {
       const childProps = {
-        onMouseEnter: (e: React.MouseEvent) => {
+        onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
           handleOpen()
           if (children.props.onMouseEnter) {
             children.props.onMouseEnter(e)
           }
         },
-        onMouseLeave: (e: React.MouseEvent) => {
+        onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
           handleClose()
           if (children.props.onMouseLeave) {
             children.props.onMouseLeave(e)
@@ -114,7 +114,7 @@ const HoverCardTrigger = React.forwardRef<HTMLElement, HoverCardTriggerProps>(
         ref: localTriggerRef,
         ...props,
       }
-      return React.cloneElement(children as React.ReactElement, childProps)
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, childProps)
     }
 
     return (
@@ -227,7 +227,7 @@ const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>
         ref={contentRef}
         data-hover-card-content
         className={cn(
-          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           "transition-opacity duration-200",
           open ? "opacity-100" : "opacity-0",
           className

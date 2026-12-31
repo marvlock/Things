@@ -42,7 +42,7 @@ import { cn } from "@/lib/utils"
 interface PopoverContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
 }
 
 const PopoverContext = React.createContext<PopoverContextValue | undefined>(undefined)
@@ -136,11 +136,11 @@ const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref: localTriggerRef,
         ...props,
-      } as any)
+      })
     }
 
     return (
@@ -238,7 +238,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
         ref={contentRef}
         data-popover-content
         className={cn(
-          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -253,7 +253,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
 )
 PopoverContent.displayName = "PopoverContent"
 
-interface PopoverHeaderProps extends React.HTMLAttributes<HTMLDivElement> {}
+type PopoverHeaderProps = React.HTMLAttributes<HTMLDivElement>
 
 const PopoverHeader = React.forwardRef<HTMLDivElement, PopoverHeaderProps>(
   ({ className, ...props }, ref) => (
@@ -266,7 +266,7 @@ const PopoverHeader = React.forwardRef<HTMLDivElement, PopoverHeaderProps>(
 )
 PopoverHeader.displayName = "PopoverHeader"
 
-interface PopoverTitleProps extends React.HTMLAttributes<HTMLHeadingElement> {}
+type PopoverTitleProps = React.HTMLAttributes<HTMLHeadingElement>
 
 const PopoverTitle = React.forwardRef<HTMLHeadingElement, PopoverTitleProps>(
   ({ className, ...props }, ref) => (
@@ -279,7 +279,7 @@ const PopoverTitle = React.forwardRef<HTMLHeadingElement, PopoverTitleProps>(
 )
 PopoverTitle.displayName = "PopoverTitle"
 
-interface PopoverDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
+type PopoverDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
 const PopoverDescription = React.forwardRef<HTMLParagraphElement, PopoverDescriptionProps>(
   ({ className, ...props }, ref) => (
@@ -292,6 +292,28 @@ const PopoverDescription = React.forwardRef<HTMLParagraphElement, PopoverDescrip
 )
 PopoverDescription.displayName = "PopoverDescription"
 
+type PopoverCloseProps = React.ButtonHTMLAttributes<HTMLButtonElement>
+
+const PopoverClose = React.forwardRef<HTMLButtonElement, PopoverCloseProps>(
+  ({ className, ...props }, ref) => {
+    const { setOpen } = usePopover()
+    return (
+      <button
+        ref={ref}
+        onClick={() => setOpen(false)}
+        className={cn(
+          "absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+          className
+        )}
+        {...props}
+      >
+        ✕
+      </button>
+    )
+  }
+)
+PopoverClose.displayName = "PopoverClose"
+
 export {
   Popover,
   PopoverTrigger,
@@ -299,6 +321,7 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverDescription,
+  PopoverClose,
 }`}
             jsCode={`"use client"
 
@@ -483,7 +506,7 @@ const PopoverContent = React.forwardRef(
         ref={contentRef}
         data-popover-content
         className={cn(
-          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

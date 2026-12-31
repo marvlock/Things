@@ -82,7 +82,7 @@ const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref,
         ...props,
@@ -165,7 +165,7 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
         <div
           ref={ref}
           className={cn(
-            "fixed z-50 bg-background p-6 neobrutalism-shadow overflow-y-auto transition-transform duration-300 ease-out",
+            "fixed z-50 bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground overflow-y-auto transition-transform duration-300 ease-out",
             getSideClasses(),
             className
           )}

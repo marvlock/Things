@@ -109,14 +109,14 @@ interface FormFieldProps {
   children: (props: {
     field: {
       name: string
-      value: any
+      value: string
       onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void
       onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => void
     }
     error?: string
   }) => React.ReactNode
-  value?: any
-  onChange?: (value: any) => void
+  value?: unknown
+  onChange?: (value: unknown) => void
   onBlur?: () => void
 }
 
@@ -137,7 +137,7 @@ const FormField = ({ name, children, value, onChange, onBlur }: FormFieldProps) 
     onChange?.(newValue)
   }
 
-  const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleBlur = () => {
     setIsTouched(true)
     onBlur?.()
   }
@@ -147,7 +147,7 @@ const FormField = ({ name, children, value, onChange, onBlur }: FormFieldProps) 
       {children({
         field: {
           name,
-          value: fieldValue,
+          value: String(fieldValue ?? ""),
           onChange: handleChange,
           onBlur: handleBlur,
         },
@@ -158,7 +158,7 @@ const FormField = ({ name, children, value, onChange, onBlur }: FormFieldProps) 
 }
 FormField.displayName = "FormField"
 
-interface FormItemProps extends React.HTMLAttributes<HTMLDivElement> {}
+type FormItemProps = React.HTMLAttributes<HTMLDivElement>
 
 const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
   ({ className, ...props }, ref) => {
@@ -173,7 +173,7 @@ const FormItem = React.forwardRef<HTMLDivElement, FormItemProps>(
 )
 FormItem.displayName = "FormItem"
 
-interface FormLabelProps extends React.LabelHTMLAttributes<HTMLLabelElement> {}
+type FormLabelProps = React.LabelHTMLAttributes<HTMLLabelElement>
 
 const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
   ({ className, ...props }, ref) => {
@@ -188,16 +188,18 @@ const FormLabel = React.forwardRef<HTMLLabelElement, FormLabelProps>(
 )
 FormLabel.displayName = "FormLabel"
 
-interface FormDescriptionProps extends React.HTMLAttributes<HTMLParagraphElement> {}
+type FormDescriptionProps = React.HTMLAttributes<HTMLParagraphElement>
 
 const FormDescription = React.forwardRef<HTMLParagraphElement, FormDescriptionProps>(
-  ({ className, ...props }, ref) => (
-    <p
-      ref={ref}
-      className={cn("text-sm text-muted-foreground", className)}
-      {...props}
-    />
-  )
+  ({ className, ...props }, ref) => {
+    return (
+      <p
+        ref={ref}
+        className={cn("text-sm text-muted-foreground", className)}
+        {...props}
+      />
+    )
+  }
 )
 FormDescription.displayName = "FormDescription"
 

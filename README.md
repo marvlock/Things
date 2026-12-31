@@ -14,6 +14,12 @@ Initialize shadcn in your destination project, then install a component from Thi
 npx shadcn@latest add https://things.marvlock.com/registry/ui/button.json
 ```
 
+Components use your project's colors. To use the Things colors instead, add the theme once. It replaces your project's theme colors:
+
+```bash
+npx shadcn@latest add https://things.marvlock.com/registry/theme.json
+```
+
 ## Develop locally
 
 Requirements: Node.js 20.9 or later and npm.

@@ -137,7 +137,7 @@ const CarouselPrevious = React.forwardRef<
       ref={ref}
       onClick={goToPrevious}
       className={cn(
-        "absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-background hover:bg-muted transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+        "absolute left-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-background hover:bg-muted transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
         className
       )}
       aria-label="Previous slide"
@@ -174,7 +174,7 @@ const CarouselNext = React.forwardRef<
       ref={ref}
       onClick={goToNext}
       className={cn(
-        "absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-background hover:bg-muted transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+        "absolute right-2 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-background hover:bg-muted transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
         className
       )}
       aria-label="Next slide"

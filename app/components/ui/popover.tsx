@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 interface PopoverContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
 }
 
 const PopoverContext = React.createContext<PopoverContextValue | undefined>(undefined)
@@ -101,7 +101,7 @@ const PopoverTrigger = React.forwardRef<HTMLButtonElement, PopoverTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref: localTriggerRef,
         ...props,
@@ -203,7 +203,7 @@ const PopoverContent = React.forwardRef<HTMLDivElement, PopoverContentProps>(
         ref={contentRef}
         data-popover-content
         className={cn(
-          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-72 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

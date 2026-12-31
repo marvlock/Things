@@ -82,7 +82,7 @@ const AlertDialogTrigger = React.forwardRef<
   }
 
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement, {
+    return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
       onClick: handleClick,
       ref,
       ...props,
@@ -125,7 +125,7 @@ const AlertDialogContent = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background p-6 neobrutalism-shadow",
+          "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onClick={(e) => e.stopPropagation()}
@@ -204,7 +204,7 @@ const AlertDialogAction = React.forwardRef<
       ref={ref}
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 neobrutalism-border neobrutalism-shadow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2",
+        "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border-2 border-foreground shadow-[4px_4px_0_0] shadow-foreground active:translate-x-[2px] active:translate-y-[2px] active:shadow-none bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2",
         className
       )}
       {...props}
@@ -229,7 +229,7 @@ const AlertDialogCancel = React.forwardRef<
       ref={ref}
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 neobrutalism-border neobrutalism-shadow active:translate-x-[2px] active:translate-y-[2px] active:shadow-none border-2 border-foreground bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 mt-2 sm:mt-0",
+        "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border-2 border-foreground shadow-[4px_4px_0_0] shadow-foreground active:translate-x-[2px] active:translate-y-[2px] active:shadow-none border-2 border-foreground bg-background hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 mt-2 sm:mt-0",
         className
       )}
       {...props}

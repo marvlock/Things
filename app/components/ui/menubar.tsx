@@ -66,7 +66,7 @@ const Menubar = ({ children }: MenubarProps) => {
 
   return (
     <MenubarContext.Provider value={{ activeMenu, setActiveMenu }}>
-      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background neobrutalism-shadow">
+      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background shadow-[4px_4px_0_0] shadow-foreground">
         {children}
       </div>
     </MenubarContext.Provider>
@@ -103,7 +103,7 @@ const MenubarTrigger = React.forwardRef<HTMLButtonElement, MenubarTriggerProps>(
         className={cn(
           "px-3 py-1.5 text-sm font-bold rounded-md border-2 border-transparent transition-colors",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -176,7 +176,7 @@ const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentProps>(
         ref={contentRef}
         data-menubar-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -271,12 +271,12 @@ interface MenubarSubProps {
 
 const MenubarSub = ({ children }: MenubarSubProps) => {
   const childrenArray = React.Children.toArray(children)
-  const trigger = childrenArray.find((child): child is React.ReactElement => {
+  const trigger = childrenArray.find((child): child is React.ReactElement<Partial<MenubarSubTriggerProps>> => {
     if (!React.isValidElement(child) || !child?.type) return false
     const displayName = (child.type as { displayName?: string }).displayName
     return displayName === "MenubarSubTrigger"
   })
-  const content = childrenArray.find((child): child is React.ReactElement => {
+  const content = childrenArray.find((child): child is React.ReactElement<Partial<MenubarSubTriggerProps>> => {
     if (!React.isValidElement(child) || !child?.type) return false
     const displayName = (child.type as { displayName?: string }).displayName
     return displayName === "MenubarSubContent"
@@ -350,7 +350,7 @@ const MenubarSubTrigger = React.forwardRef<HTMLButtonElement, MenubarSubTriggerP
         {isOpen && submenu && (
           <div
             ref={submenuRef}
-            className="fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 neobrutalism-shadow"
+            className="fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground"
             onMouseEnter={() => setIsOpen(true)}
             onMouseLeave={() => setIsOpen(false)}
           >
@@ -372,7 +372,7 @@ const MenubarSubContent = React.forwardRef<HTMLDivElement, MenubarSubContentProp
     return (
       <div
         ref={ref}
-        className={cn("min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 neobrutalism-shadow", className)}
+        className={cn("min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground", className)}
         {...props}
       >
         {children}

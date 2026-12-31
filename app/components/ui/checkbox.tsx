@@ -40,7 +40,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         />
         <span
           className={cn(
-            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors neobrutalism-shadow-sm",
+            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors shadow-[2px_2px_0_0] shadow-foreground",
             isChecked && "bg-primary border-primary",
             disabled && "cursor-not-allowed"
           )}

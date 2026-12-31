@@ -48,10 +48,10 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
           )}
           {...props}
         />
-        <div className="relative h-2 w-full rounded-full border-2 border-foreground bg-muted neobrutalism-shadow-sm">
+        <div className="relative h-2 w-full rounded-full border-2 border-foreground bg-muted shadow-[2px_2px_0_0] shadow-foreground">
           <div
             className={cn(
-              "absolute h-full rounded-full border-2 border-foreground bg-primary transition-all neobrutalism-shadow-sm",
+              "absolute h-full rounded-full border-2 border-foreground bg-primary transition-all shadow-[2px_2px_0_0] shadow-foreground",
               disabled && "opacity-50"
             )}
             style={{ width: `${percentage}%` }}
@@ -59,7 +59,7 @@ const Slider = React.forwardRef<HTMLInputElement, SliderProps>(
         </div>
         <div
           className={cn(
-            "absolute h-5 w-5 -translate-x-1/2 transform rounded-sm border-2 border-foreground bg-background transition-all neobrutalism-shadow-sm pointer-events-none",
+            "absolute h-5 w-5 -translate-x-1/2 transform rounded-sm border-2 border-foreground bg-background transition-all shadow-[2px_2px_0_0] shadow-foreground pointer-events-none",
             disabled && "opacity-50"
           )}
           style={{ left: `${percentage}%` }}

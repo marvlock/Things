@@ -164,7 +164,7 @@ const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationLinkProps>(
       className={cn(
         "flex h-10 w-10 items-center justify-center rounded-md border-2 border-foreground text-sm font-bold transition-colors",
         isActive
-          ? "bg-primary text-primary-foreground neobrutalism-shadow-sm"
+          ? "bg-primary text-primary-foreground shadow-[2px_2px_0_0] shadow-foreground"
           : "bg-background hover:bg-muted",
         className
       )}
@@ -176,7 +176,7 @@ const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationLinkProps>(
 )
 PaginationItem.displayName = "PaginationItem"
 
-interface PaginationPreviousProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type PaginationPreviousProps = React.ButtonHTMLAttributes<HTMLButtonElement>
 
 const PaginationPrevious = React.forwardRef<HTMLButtonElement, PaginationPreviousProps>(
   ({ className, ...props }, ref) => (
@@ -195,7 +195,7 @@ const PaginationPrevious = React.forwardRef<HTMLButtonElement, PaginationPreviou
 )
 PaginationPrevious.displayName = "PaginationPrevious"
 
-interface PaginationNextProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type PaginationNextProps = React.ButtonHTMLAttributes<HTMLButtonElement>
 
 const PaginationNext = React.forwardRef<HTMLButtonElement, PaginationNextProps>(
   ({ className, ...props }, ref) => (
@@ -214,7 +214,7 @@ const PaginationNext = React.forwardRef<HTMLButtonElement, PaginationNextProps>(
 )
 PaginationNext.displayName = "PaginationNext"
 
-interface PaginationEllipsisProps extends React.HTMLAttributes<HTMLSpanElement> {}
+type PaginationEllipsisProps = React.HTMLAttributes<HTMLSpanElement>
 
 const PaginationEllipsis = React.forwardRef<HTMLSpanElement, PaginationEllipsisProps>(
   ({ className, ...props }, ref) => (
@@ -360,7 +360,7 @@ const PaginationItem = React.forwardRef(
       className={cn(
         "flex h-10 w-10 items-center justify-center rounded-md border-2 border-foreground text-sm font-bold transition-colors",
         isActive
-          ? "bg-primary text-primary-foreground neobrutalism-shadow-sm"
+          ? "bg-primary text-primary-foreground shadow-[2px_2px_0_0] shadow-foreground"
           : "bg-background hover:bg-muted",
         className
       )}

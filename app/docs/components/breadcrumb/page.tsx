@@ -30,7 +30,7 @@ export default function BreadcrumbDocsPage() {
           <ComponentCode 
             filename="breadcrumb"
             tsCode={`import * as React from "react"
-import Link from "next/link"
+import Link, { LinkProps } from "next/link"
 import { cn } from "@/lib/utils"
 
 const Breadcrumb = React.forwardRef<
@@ -68,8 +68,10 @@ const BreadcrumbItem = React.forwardRef<
 ))
 BreadcrumbItem.displayName = "BreadcrumbItem"
 
-interface BreadcrumbLinkProps extends React.ComponentPropsWithoutRef<"a"> {
+interface BreadcrumbLinkProps extends LinkProps {
   asChild?: boolean
+  className?: string
+  children?: React.ReactNode
 }
 
 const BreadcrumbLink = React.forwardRef<
@@ -77,11 +79,11 @@ const BreadcrumbLink = React.forwardRef<
   BreadcrumbLinkProps
 >(({ asChild, className, children, ...props }, ref) => {
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children, {
+    return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
       className: cn("transition-colors hover:text-foreground", className),
       ref,
       ...props,
-    } as any)
+    })
   }
 
   return (

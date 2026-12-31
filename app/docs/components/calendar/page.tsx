@@ -131,7 +131,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }: Cale
   return (
     <div
       className={cn(
-        "rounded-lg border-2 border-foreground bg-primary text-primary-foreground p-4 neobrutalism-shadow",
+        "rounded-lg border-2 border-foreground bg-primary text-primary-foreground p-4 shadow-[4px_4px_0_0] shadow-foreground",
         className
       )}
     >
@@ -139,7 +139,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }: Cale
       <div className="flex items-center justify-between mb-4">
         <button
           onClick={handlePrevMonth}
-          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           aria-label="Previous month"
         >
           <svg
@@ -161,7 +161,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }: Cale
         </h3>
         <button
           onClick={handleNextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           aria-label="Next month"
         >
           <svg
@@ -208,7 +208,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }: Cale
               onClick={() => day !== null && handleDateClick(day, isCurrentMonth)}
               disabled={!isCurrentMonth}
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded border-2 border-foreground text-sm font-bold transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+                "flex h-9 w-9 items-center justify-center rounded border-2 border-foreground text-sm font-bold transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
                 isCurrentMonth
                   ? "bg-primary hover:bg-primary/90 cursor-pointer"
                   : "bg-primary/50 text-primary-foreground/50 cursor-not-allowed",
@@ -318,7 +318,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }) {
   return (
     <div
       className={cn(
-        "rounded-lg border-2 border-foreground bg-primary text-primary-foreground p-4 neobrutalism-shadow",
+        "rounded-lg border-2 border-foreground bg-primary text-primary-foreground p-4 shadow-[4px_4px_0_0] shadow-foreground",
         className
       )}
     >
@@ -326,7 +326,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }) {
       <div className="flex items-center justify-between mb-4">
         <button
           onClick={handlePrevMonth}
-          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           aria-label="Previous month"
         >
           <svg
@@ -348,7 +348,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }) {
         </h3>
         <button
           onClick={handleNextMonth}
-          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+          className="flex h-8 w-8 items-center justify-center rounded border-2 border-foreground bg-primary hover:bg-primary/90 transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
           aria-label="Next month"
         >
           <svg
@@ -395,7 +395,7 @@ export function Calendar({ value, defaultValue, onValueChange, className }) {
               onClick={() => day !== null && handleDateClick(day, isCurrentMonth)}
               disabled={!isCurrentMonth}
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded border-2 border-foreground text-sm font-bold transition-colors neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+                "flex h-9 w-9 items-center justify-center rounded border-2 border-foreground text-sm font-bold transition-colors shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
                 isCurrentMonth
                   ? "bg-primary hover:bg-primary/90 cursor-pointer"
                   : "bg-primary/50 text-primary-foreground/50 cursor-not-allowed",

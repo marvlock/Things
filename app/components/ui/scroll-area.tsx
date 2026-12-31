@@ -18,7 +18,7 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
       <div
         ref={ref}
         className={cn(
-          "relative overflow-auto neobrutalism-scrollbar", 
+          "relative overflow-auto", 
           className
         )}
         {...props}

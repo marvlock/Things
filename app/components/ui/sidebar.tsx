@@ -338,7 +338,7 @@ const SidebarTrigger = React.forwardRef<
       ref={ref}
       onClick={() => setCollapsed(!collapsed)}
       className={cn(
-        "flex h-8 w-8 items-center justify-center rounded-md border-2 border-foreground bg-background transition-colors hover:bg-accent hover:text-accent-foreground neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none font-bold",
+        "flex h-8 w-8 items-center justify-center rounded-md border-2 border-foreground bg-background transition-colors hover:bg-accent hover:text-accent-foreground shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none font-bold",
         className
       )}
       {...props}

@@ -179,7 +179,7 @@ const CommandDialog = React.forwardRef<HTMLDivElement, CommandDialogProps>(
         <div
           ref={ref}
           className={cn(
-            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background neobrutalism-shadow overflow-hidden",
+            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
             className
           )}
           onClick={(e) => e.stopPropagation()}
@@ -209,7 +209,7 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
           onChange={(e) => setSearchValue(e.target.value)}
           placeholder="Type a command or search..."
           className={cn(
-            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 neobrutalism-shadow-none",
+            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 shadow-none",
             className
           )}
           {...props}

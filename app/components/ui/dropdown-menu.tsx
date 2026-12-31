@@ -103,7 +103,7 @@ const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTrig
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref: localTriggerRef,
         "data-dropdown-menu-trigger": true,
@@ -188,7 +188,7 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
         aria-orientation="vertical"
         data-dropdown-menu-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}

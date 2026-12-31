@@ -18,6 +18,11 @@ export default function ChangelogPage() {
                 <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground">In development</span>
               </div>
               <ul className="list-disc list-inside space-y-1 ml-4">
+                <li>Installed components now include their borders and shadows, and bring the components they depend on</li>
+                <li>Added a theme registry item for the Things colors</li>
+                <li>Fixed type errors in projects that use React 19</li>
+                <li>Updated the copyable JavaScript for Accordion, Combobox, Dropdown Menu, and Tabs with the latest accessibility fixes</li>
+                <li>Registry files are now generated from the component source and checked on every run</li>
                 <li>Added a universal Ask AI action that copies paste-ready context for any coding assistant</li>
                 <li>Added AI and crawler discovery via <code>llms.txt</code>, <code>robots.txt</code>, <code>sitemap.xml</code>, and a web manifest</li>
                 <li>Set <code>things.marvlock.com</code> as the canonical documentation and component registry domain</li>

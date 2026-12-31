@@ -212,7 +212,7 @@ const DatePickerContent = React.forwardRef<HTMLDivElement, DatePickerContentProp
         ref={contentRef}
         data-date-picker-content
         className={cn(
-          "absolute z-50 rounded-lg border-2 border-foreground bg-background neobrutalism-shadow",
+          "absolute z-50 rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

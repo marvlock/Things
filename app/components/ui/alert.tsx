@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const alertVariants = cva(
-  "relative w-full rounded-lg border-2 border-foreground p-4 neobrutalism-shadow",
+  "relative w-full rounded-lg border-2 border-foreground p-4 shadow-[4px_4px_0_0] shadow-foreground",
   {
     variants: {
       variant: {
