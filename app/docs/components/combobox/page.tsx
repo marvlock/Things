@@ -388,6 +388,7 @@ const useCombobox = () => {
 
 const Combobox = React.forwardRef(
   ({ value: controlledValue, defaultValue = "", onValueChange, options, placeholder = "Select...", searchPlaceholder = "Search...", disabled = false, children, className, ...props }, ref) => {
+    const listId = React.useId()
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
     const [open, setOpen] = React.useState(false)
     const [searchValue, setSearchValue] = React.useState("")
@@ -395,14 +396,16 @@ const Combobox = React.forwardRef(
     const containerRef = React.useRef(null)
     const listRef = React.useRef(null)
 
+    React.useImperativeHandle(ref, () => containerRef.current)
+
     const isControlled = controlledValue !== undefined
     const value = isControlled ? controlledValue : uncontrolledValue
 
     const filteredOptions = React.useMemo(() => {
       if (!searchValue) return options
       const search = searchValue.toLowerCase()
-      return options.filter(option => 
-        option.label.toLowerCase().includes(search) || 
+      return options.filter(option =>
+        option.label.toLowerCase().includes(search) ||
         option.value.toLowerCase().includes(search)
       )
     }, [options, searchValue])
@@ -439,7 +442,7 @@ const Combobox = React.forwardRef(
       const handleKeyDown = (e) => {
         if (e.key === "ArrowDown") {
           e.preventDefault()
-          setSelectedIndex(prev => 
+          setSelectedIndex(prev =>
             prev < filteredOptions.length - 1 ? prev + 1 : prev
           )
         } else if (e.key === "ArrowUp") {
@@ -483,6 +486,8 @@ const Combobox = React.forwardRef(
         setSelectedIndex,
         placeholder,
         searchPlaceholder,
+        listId,
+        disabled,
       }}>
         <div ref={containerRef} className={cn("relative w-full", className)} {...props}>
           {children}
@@ -494,17 +499,34 @@ const Combobox = React.forwardRef(
 Combobox.displayName = "Combobox"
 
 const ComboboxTrigger = React.forwardRef(
-  ({ className, children, ...props }, ref) => {
-    const { open, setOpen, value, options, placeholder } = useCombobox()
+  ({ className, children, disabled: triggerDisabled, onClick, onKeyDown, ...props }, ref) => {
+    const { open, setOpen, value, options, placeholder, listId, disabled } = useCombobox()
     const selectedOption = options.find(opt => opt.value === value)
+    const isDisabled = disabled || triggerDisabled
 
     return (
       <button
         ref={ref}
         type="button"
-        onClick={() => setOpen(!open)}
+        role="combobox"
+        aria-controls={listId}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        disabled={isDisabled}
+        onClick={(event) => {
+          onClick?.(event)
+          if (!event.defaultPrevented && !isDisabled) setOpen(!open)
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          if (event.defaultPrevented || isDisabled) return
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault()
+            setOpen(true)
+          }
+        }}
         className={cn(
-          "flex w-full items-center justify-between h-10 rounded-md border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
+          "flex w-full items-center justify-between h-10 rounded-lg border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
           className
         )}
         {...props}
@@ -561,7 +583,7 @@ const ComboboxInput = React.forwardRef(
     const { searchValue, setSearchValue, setOpen, searchPlaceholder } = useCombobox()
 
     return (
-      <div className="p-2 border-b-2 border-foreground">
+      <div className="flex items-center border-b-2 border-foreground">
         <Input
           ref={ref}
           value={searchValue}
@@ -570,7 +592,10 @@ const ComboboxInput = React.forwardRef(
             setOpen(true)
           }}
           placeholder={placeholder || searchPlaceholder}
-          className={className}
+          className={cn(
+            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 shadow-none",
+            className
+          )}
           {...props}
         />
       </div>
@@ -581,7 +606,7 @@ ComboboxInput.displayName = "ComboboxInput"
 
 const ComboboxList = React.forwardRef(
   ({ className, ...props }, ref) => {
-    const { filteredOptions, value, setValue, selectedIndex, setSelectedIndex } = useCombobox()
+    const { filteredOptions, value, setValue, selectedIndex, setSelectedIndex, listId } = useCombobox()
     const listRef = React.useRef(null)
 
     React.useImperativeHandle(ref, () => listRef.current)
@@ -597,6 +622,9 @@ const ComboboxList = React.forwardRef(
     return (
       <div
         ref={listRef}
+        id={listId}
+        role="listbox"
+        aria-label="Options"
         className={cn("max-h-[300px] overflow-y-auto", className)}
         {...props}
       >
@@ -608,11 +636,13 @@ const ComboboxList = React.forwardRef(
             <button
               key={option.value}
               type="button"
+              role="option"
+              aria-selected={isSelected}
               onClick={() => setValue(option.value)}
               className={cn(
                 "w-full text-left px-4 py-2 text-sm font-bold transition-colors",
                 isSelected
-                  ? "bg-accent text-accent-foreground border-l-2 border-foreground"
+                  ? "bg-accent text-accent-foreground border-l-4 border-l-foreground"
                   : isHighlighted
                   ? "bg-muted"
                   : "hover:bg-muted",

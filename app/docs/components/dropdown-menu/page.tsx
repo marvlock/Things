@@ -355,6 +355,7 @@ const useDropdownMenu = () => {
 }
 
 const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }) => {
+  const contentId = React.useId()
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
   const triggerRef = React.useRef(null)
 
@@ -374,7 +375,7 @@ const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }) => {
     const handleClick = (e) => {
       const target = e.target
       const portalContent = document.querySelector('[data-dropdown-menu-content]')
-      
+
       if (
         portalContent &&
         !portalContent.contains(target) &&
@@ -400,7 +401,7 @@ const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }) => {
   }, [open, handleOpenChange])
 
   return (
-    <DropdownMenuContext.Provider value={{ open, setOpen: handleOpenChange, triggerRef }}>
+    <DropdownMenuContext.Provider value={{ open, setOpen: handleOpenChange, triggerRef, contentId }}>
       {children}
     </DropdownMenuContext.Provider>
   )
@@ -408,7 +409,7 @@ const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }) => {
 
 const DropdownMenuTrigger = React.forwardRef(
   ({ className, children, onClick, asChild, ...props }, ref) => {
-    const { open, setOpen, triggerRef: contextTriggerRef } = useDropdownMenu()
+    const { open, setOpen, triggerRef: contextTriggerRef, contentId } = useDropdownMenu()
     const localTriggerRef = React.useRef(null)
 
     React.useImperativeHandle(ref, () => localTriggerRef.current)
@@ -420,8 +421,8 @@ const DropdownMenuTrigger = React.forwardRef(
     }, [contextTriggerRef])
 
     const handleClick = (e) => {
-      setOpen(!open)
       onClick?.(e)
+      if (!e.defaultPrevented) setOpen(!open)
     }
 
     if (asChild && React.isValidElement(children)) {
@@ -429,6 +430,9 @@ const DropdownMenuTrigger = React.forwardRef(
         onClick: handleClick,
         ref: localTriggerRef,
         "data-dropdown-menu-trigger": true,
+        "aria-haspopup": "menu",
+        "aria-expanded": open,
+        "aria-controls": contentId,
         ...props,
       })
     }
@@ -436,7 +440,11 @@ const DropdownMenuTrigger = React.forwardRef(
     return (
       <button
         ref={localTriggerRef}
+        type="button"
         data-dropdown-menu-trigger
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={contentId}
         onClick={handleClick}
         className={className}
         {...props}
@@ -450,7 +458,7 @@ DropdownMenuTrigger.displayName = "DropdownMenuTrigger"
 
 const DropdownMenuContent = React.forwardRef(
   ({ className, align = "start", children, ...props }, ref) => {
-    const { open, setOpen, triggerRef } = useDropdownMenu()
+    const { open, setOpen, triggerRef, contentId } = useDropdownMenu()
     const contentRef = React.useRef(null)
 
     React.useImperativeHandle(ref, () => contentRef.current)
@@ -494,6 +502,9 @@ const DropdownMenuContent = React.forwardRef(
     const content = (
       <div
         ref={contentRef}
+        id={contentId}
+        role="menu"
+        aria-orientation="vertical"
         data-dropdown-menu-content
         className={cn(
           "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
@@ -501,6 +512,24 @@ const DropdownMenuContent = React.forwardRef(
         )}
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
+        onKeyDown={(event) => {
+          const items = Array.from(event.currentTarget.querySelectorAll('[role="menuitem"]:not(:disabled)'))
+          const currentIndex = items.indexOf(document.activeElement)
+          const nextIndex = event.key === "ArrowDown" ? (currentIndex + 1) % items.length
+            : event.key === "ArrowUp" ? (currentIndex - 1 + items.length) % items.length
+            : event.key === "Home" ? 0
+            : event.key === "End" ? items.length - 1
+            : -1
+
+          if (nextIndex >= 0 && items.length > 0) {
+            event.preventDefault()
+            items[nextIndex].focus()
+          } else if (event.key === "Escape") {
+            event.preventDefault()
+            setOpen(false)
+            triggerRef.current?.focus()
+          }
+        }}
         {...props}
       >
         {children}
@@ -527,8 +556,9 @@ const DropdownMenuItem = React.forwardRef(
     return (
       <button
         ref={ref}
+        type="button"
+        role="menuitem"
         onClick={handleClick}
-        onMouseDown={(e) => e.preventDefault()}
         className={cn(
           "relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm font-bold outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
           inset && "pl-8",
@@ -552,15 +582,13 @@ const DropdownMenuLabel = React.forwardRef(
 )
 DropdownMenuLabel.displayName = "DropdownMenuLabel"
 
-const DropdownMenuSeparator = React.forwardRef(
-  ({ className, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("h-px bg-foreground my-1 mx-1", className)}
-      {...props}
-    />
-  )
-)
+const DropdownMenuSeparator = React.forwardRef(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn("h-px bg-foreground my-1 mx-1", className)}
+    {...props}
+  />
+))
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator"
 
 const DropdownMenuShortcut = React.forwardRef(
