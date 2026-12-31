@@ -80,7 +80,7 @@ const DialogTrigger = React.forwardRef<HTMLButtonElement, DialogTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref,
         ...props,
@@ -124,7 +124,7 @@ const DialogContent = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background p-6 neobrutalism-shadow",
+          "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onClick={(e) => e.stopPropagation()}

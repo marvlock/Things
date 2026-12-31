@@ -6,7 +6,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground neobrutalism-shadow",
+  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground shadow-[4px_4px_0_0] shadow-foreground",
   {
     variants: {
       size: {

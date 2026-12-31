@@ -31,12 +31,20 @@ interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
 }
 
+/**
+ * A scrollable area component.
+ * Uses native CSS styled scrollbars for maximum performance and reliability
+ * while maintaining the neobrutalist aesthetic.
+ */
 const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
   ({ className, children, ...props }, ref) => {
     return (
       <div
         ref={ref}
-        className={cn("relative overflow-auto", className)}
+        className={cn(
+          "relative overflow-auto", 
+          className
+        )}
         {...props}
       >
         {children}
@@ -46,12 +54,10 @@ const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
 )
 ScrollArea.displayName = "ScrollArea"
 
-const ScrollBar = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { orientation?: "vertical" | "horizontal" }
->(({ className, orientation = "vertical", ...props }, ref) => {
-  return null
-})
+/**
+ * For backwards compatibility with shadcn-like APIs
+ */
+const ScrollBar: React.FC<React.HTMLAttributes<HTMLDivElement> & { orientation?: "vertical" | "horizontal" }> = () => null
 ScrollBar.displayName = "ScrollBar"
 
 export { ScrollArea, ScrollBar }`}

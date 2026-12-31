@@ -22,7 +22,8 @@ npm run check
 
 - `app/components/ui/`: reusable primitives. Maintain public APIs, semantic HTML, keyboard support, focus behavior, and ARIA relationships.
 - `app/docs/`: component documentation and examples. Keep examples aligned with exported APIs.
-- `public/registry/ui/`: shadcn registry payloads. Update the matching payload when changing a distributable component.
+- `public/registry/`: shadcn registry payloads, generated from `app/components/ui` and `app/globals.css`. Do not edit them. Run `npm run registry:build` after changing a component. `npm run check` fails if they are out of date.
+- Components must work after an install on their own: use Tailwind classes, not classes from `app/globals.css`, and keep types valid for React 18 and 19.
 - `app/robots.ts`, `app/sitemap.ts`, `app/manifest.ts`, and `public/llms.txt`: machine-readable site discovery. Keep canonical URLs on `https://things.marvlock.com`.
 
 ## Conventions

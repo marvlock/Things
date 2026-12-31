@@ -22,13 +22,15 @@ export default function AvatarDocsPage() {
 
           <ComponentCode 
             filename="avatar"
-            tsCode={`import * as React from "react"
+            tsCode={`"use client"
+
+import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
 
 const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground neobrutalism-shadow",
+  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground shadow-[4px_4px_0_0] shadow-foreground",
   {
     variants: {
       size: {
@@ -68,6 +70,7 @@ const Avatar = React.forwardRef<HTMLImageElement, AvatarProps>(
     }
 
     return (
+      /* eslint-disable-next-line @next/next/no-img-element */
       <img
         ref={ref}
         src={src}
@@ -88,7 +91,7 @@ import { cva } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const avatarVariants = cva(
-  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground neobrutalism-shadow",
+  "relative flex shrink-0 overflow-hidden rounded-full border-2 border-foreground shadow-[4px_4px_0_0] shadow-foreground",
   {
     variants: {
       size: {

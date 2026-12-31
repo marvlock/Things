@@ -114,7 +114,7 @@ const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
               onFocus={() => handleFocus(index)}
               disabled={disabled}
               className={cn(
-                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
                 className
               )}
               aria-label={`Digit ${index + 1} of ${length}`}
@@ -152,7 +152,7 @@ const InputOTPSlot = React.forwardRef<HTMLInputElement, InputOTPSlotProps>(
     <input
       ref={ref}
       className={cn(
-        "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+        "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
         className
       )}
       {...props}

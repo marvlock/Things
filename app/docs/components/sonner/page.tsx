@@ -189,7 +189,7 @@ interface Toast {
     onClick: () => void
   }
   duration?: number
-  promise?: Promise<any>
+  promise?: Promise<unknown>
 }
 
 interface ToastContextValue {
@@ -215,6 +215,15 @@ interface ToasterProps {
 
 const Toaster = ({ position = "bottom-right", children }: ToasterProps) => {
   const [toasts, setToasts] = React.useState<Toast[]>([])
+  const [isMounted, setIsMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setIsMounted(true)
+  }, [])
+
+  const dismiss = React.useCallback((id: string) => {
+    setToasts((prev) => prev.filter((t) => t.id !== id))
+  }, [])
 
   const toast = React.useCallback((options: Omit<Toast, "id">) => {
     const id = Math.random().toString(36).substring(2, 9)
@@ -257,11 +266,7 @@ const Toaster = ({ position = "bottom-right", children }: ToasterProps) => {
     }
 
     return id
-  }, [])
-
-  const dismiss = React.useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id))
-  }, [])
+  }, [dismiss])
 
   const getPositionClasses = () => {
     switch (position) {
@@ -280,7 +285,7 @@ const Toaster = ({ position = "bottom-right", children }: ToasterProps) => {
   return (
     <ToastContext.Provider value={{ toasts, toast, dismiss }}>
       {children}
-      {ReactDOM.createPortal(
+      {isMounted && typeof document !== "undefined" && ReactDOM.createPortal(
         <div
           className={cn(
             "fixed z-[100] flex flex-col gap-2 w-full max-w-[420px] p-4",
@@ -321,7 +326,7 @@ const ToastItem = ({ toast, onDismiss }: ToastItemProps) => {
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-lg border-2 p-4 neobrutalism-shadow",
+        "flex items-start gap-3 rounded-lg border-2 p-4 shadow-[4px_4px_0_0] shadow-foreground transition-all",
         getVariantClasses()
       )}
     >
@@ -502,7 +507,7 @@ const ToastItem = ({ toast, onDismiss }) => {
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-lg border-2 p-4 neobrutalism-shadow",
+        "flex items-start gap-3 rounded-lg border-2 p-4 shadow-[4px_4px_0_0] shadow-foreground",
         getVariantClasses()
       )}
     >

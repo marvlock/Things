@@ -46,7 +46,9 @@ interface SelectContextValue {
   setOpen: (open: boolean) => void
   value?: string
   onValueChange?: (value: string) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
+  registerItem: (value: string, label: string) => void
+  getLabel: (value: string) => string | undefined
 }
 
 const SelectContext = React.createContext<SelectContextValue | undefined>(undefined)
@@ -70,9 +72,18 @@ const Select = ({ value: controlledValue, defaultValue, onValueChange, children 
   const [uncontrolledValue, setUncontrolledValue] = React.useState<string | undefined>(defaultValue)
   const [open, setOpen] = React.useState(false)
   const triggerRef = React.useRef<HTMLElement>(null)
+  const valueToLabelMap = React.useRef<Map<string, string>>(new Map())
 
   const isControlled = controlledValue !== undefined
   const value = isControlled ? controlledValue : uncontrolledValue
+
+  const registerItem = React.useCallback((itemValue: string, label: string) => {
+    valueToLabelMap.current.set(itemValue, label)
+  }, [])
+
+  const getLabel = React.useCallback((itemValue: string) => {
+    return valueToLabelMap.current.get(itemValue)
+  }, [])
 
   const handleValueChange = React.useCallback((newValue: string) => {
     if (!isControlled) {
@@ -114,7 +125,7 @@ const Select = ({ value: controlledValue, defaultValue, onValueChange, children 
   }, [open])
 
   return (
-    <SelectContext.Provider value={{ open, setOpen, value, onValueChange: handleValueChange, triggerRef }}>
+    <SelectContext.Provider value={{ open, setOpen, value, onValueChange: handleValueChange, triggerRef, registerItem, getLabel }}>
       {children}
     </SelectContext.Provider>
   )
@@ -126,7 +137,7 @@ interface SelectTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
   ({ className, placeholder, children, ...props }, ref) => {
-    const { open, setOpen, value, triggerRef: contextTriggerRef } = useSelect()
+    const { open, setOpen, triggerRef: contextTriggerRef } = useSelect()
     const localTriggerRef = React.useRef<HTMLButtonElement>(null)
 
     React.useImperativeHandle(ref, () => localTriggerRef.current as HTMLButtonElement)
@@ -146,14 +157,12 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         ref={localTriggerRef}
         onClick={handleClick}
         className={cn(
-          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         {...props}
       >
-        <span className={cn(!value && "text-muted-foreground")}>
-          {value ? children : placeholder || "Select an option"}
-        </span>
+        {children || <span className="text-muted-foreground">{placeholder || "Select an option"}</span>}
         <span className={cn("transition-transform", open && "rotate-180")}>▼</span>
       </button>
     )
@@ -161,7 +170,21 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
 )
 SelectTrigger.displayName = "SelectTrigger"
 
-interface SelectContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface SelectValueProps {
+  placeholder?: string
+}
+
+const SelectValue = ({ placeholder }: SelectValueProps) => {
+  const { value, getLabel } = useSelect()
+  if (!value) {
+    return <>{placeholder || "Select an option"}</>
+  }
+  const label = getLabel(value)
+  return <>{label || value}</>
+}
+SelectValue.displayName = "SelectValue"
+
+type SelectContentProps = React.HTMLAttributes<HTMLDivElement>
 
 const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
   ({ className, children, ...props }, ref) => {
@@ -205,7 +228,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         ref={contentRef}
         data-select-content
         className={cn(
-          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -220,14 +243,34 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
 )
 SelectContent.displayName = "SelectContent"
 
+type SelectViewportProps = React.HTMLAttributes<HTMLDivElement>
+
+const SelectViewport = React.forwardRef<HTMLDivElement, SelectViewportProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("p-1", className)}
+      {...props}
+    />
+  )
+)
+SelectViewport.displayName = "SelectViewport"
+
 interface SelectItemProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   value: string
 }
 
 const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps>(
   ({ className, value, children, ...props }, ref) => {
-    const { value: selectedValue, onValueChange } = useSelect()
+    const { value: selectedValue, onValueChange, registerItem } = useSelect()
     const isSelected = selectedValue === value
+    const labelRef = React.useRef<string | undefined>(undefined)
+
+    React.useEffect(() => {
+      const label = typeof children === "string" ? children : (React.isValidElement<{ children?: string }>(children) ? children.props.children : null) || value
+      labelRef.current = label
+      registerItem(value, label)
+    }, [value, children, registerItem])
 
     const handleClick = () => {
       onValueChange?.(value)
@@ -236,6 +279,7 @@ const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps>(
     return (
       <button
         ref={ref}
+        data-select-item-value={value}
         onClick={handleClick}
         className={cn(
           "relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm font-bold outline-none transition-colors",
@@ -252,7 +296,7 @@ const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps>(
 )
 SelectItem.displayName = "SelectItem"
 
-interface SelectLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
+type SelectLabelProps = React.HTMLAttributes<HTMLDivElement>
 
 const SelectLabel = React.forwardRef<HTMLDivElement, SelectLabelProps>(
   ({ className, ...props }, ref) => (
@@ -265,7 +309,7 @@ const SelectLabel = React.forwardRef<HTMLDivElement, SelectLabelProps>(
 )
 SelectLabel.displayName = "SelectLabel"
 
-interface SelectGroupProps extends React.HTMLAttributes<HTMLDivElement> {}
+type SelectGroupProps = React.HTMLAttributes<HTMLDivElement>
 
 const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
   ({ className, ...props }, ref) => (
@@ -278,13 +322,29 @@ const SelectGroup = React.forwardRef<HTMLDivElement, SelectGroupProps>(
 )
 SelectGroup.displayName = "SelectGroup"
 
+type SelectSeparatorProps = React.HTMLAttributes<HTMLDivElement>
+
+const SelectSeparator = React.forwardRef<HTMLDivElement, SelectSeparatorProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("my-1 h-px bg-foreground", className)}
+      {...props}
+    />
+  )
+)
+SelectSeparator.displayName = "SelectSeparator"
+
 export {
   Select,
   SelectTrigger,
+  SelectValue,
   SelectContent,
+  SelectViewport,
   SelectItem,
   SelectLabel,
   SelectGroup,
+  SelectSeparator,
 }`}
             jsCode={`"use client"
 
@@ -387,7 +447,7 @@ const SelectTrigger = React.forwardRef(
         ref={localTriggerRef}
         onClick={handleClick}
         className={cn(
-          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         {...props}
@@ -452,7 +512,7 @@ const SelectContent = React.forwardRef(
         ref={contentRef}
         data-select-content
         className={cn(
-          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

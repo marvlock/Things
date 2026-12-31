@@ -57,7 +57,7 @@ const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
       if (disabled) return
 
       const digit = newValue.slice(-1)
-      if (digit && !/^\d$/.test(digit)) return
+      if (digit && !/^\\d$/.test(digit)) return
 
       const newValues = [...values]
       newValues[index] = digit
@@ -98,7 +98,7 @@ const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
 
       e.preventDefault()
       const pastedData = e.clipboardData.getData("text").slice(0, length)
-      const digits = pastedData.split("").filter(char => /^\d$/.test(char)).slice(0, length)
+      const digits = pastedData.split("").filter(char => /^\\d$/.test(char)).slice(0, length)
       
       const newValues = Array.from({ length }, (_, i) => digits[i] || "")
       setValues(newValues)
@@ -142,7 +142,7 @@ const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
               onFocus={() => handleFocus(index)}
               disabled={disabled}
               className={cn(
-                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
                 className
               )}
               aria-label={\`Digit \${index + 1} of \${length}\`}
@@ -158,7 +158,56 @@ const InputOTP = React.forwardRef<HTMLDivElement, InputOTPProps>(
 )
 InputOTP.displayName = "InputOTP"
 
-export { InputOTP }`}
+type InputOTPGroupProps = React.HTMLAttributes<HTMLDivElement>
+
+const InputOTPGroup = React.forwardRef<HTMLDivElement, InputOTPGroupProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("flex items-center", className)}
+      {...props}
+    />
+  )
+)
+InputOTPGroup.displayName = "InputOTPGroup"
+
+interface InputOTPSlotProps extends React.InputHTMLAttributes<HTMLInputElement> {
+  index: number
+}
+
+const InputOTPSlot = React.forwardRef<HTMLInputElement, InputOTPSlotProps>(
+  ({ className, ...props }, ref) => (
+    <input
+      ref={ref}
+      className={cn(
+        "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
+        className
+      )}
+      {...props}
+    />
+  )
+)
+InputOTPSlot.displayName = "InputOTPSlot"
+
+type InputOTPSeparatorProps = React.HTMLAttributes<HTMLDivElement>
+
+const InputOTPSeparator = React.forwardRef<HTMLDivElement, InputOTPSeparatorProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("h-1 w-1 rounded-full bg-foreground", className)}
+      {...props}
+    />
+  )
+)
+InputOTPSeparator.displayName = "InputOTPSeparator"
+
+export {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+  InputOTPSeparator,
+}`}
             jsCode={`"use client"
 
 import * as React from "react"
@@ -267,7 +316,7 @@ const InputOTP = React.forwardRef(
               onFocus={() => handleFocus(index)}
               disabled={disabled}
               className={cn(
-                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+                "flex h-12 w-12 rounded-md border-2 border-foreground bg-background text-center text-lg font-bold ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
                 className
               )}
               aria-label={\`Digit \${index + 1} of \${length}\`}

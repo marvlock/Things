@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 interface TooltipContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
   handleOpen: () => void
   handleClose: () => void
 }
@@ -117,7 +117,7 @@ const TooltipTrigger = React.forwardRef<HTMLElement, TooltipTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children as React.ReactElement, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onMouseEnter: handleMouseEnter,
         onMouseLeave: handleMouseLeave,
         onFocus: handleFocus,
@@ -237,7 +237,7 @@ const TooltipContent = React.forwardRef<HTMLDivElement, TooltipContentProps>(
         ref={contentRef}
         data-tooltip-content
         className={cn(
-          "z-50 rounded-md border-2 border-foreground bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground neobrutalism-shadow-sm",
+          "z-50 rounded-md border-2 border-foreground bg-primary px-3 py-1.5 text-sm font-bold text-primary-foreground shadow-[2px_2px_0_0] shadow-foreground",
           className
         )}
         style={{

@@ -97,7 +97,7 @@ const NavigationMenu = ({ children, className }: NavigationMenuProps) => {
   )
 }
 
-interface NavigationMenuListProps extends React.HTMLAttributes<HTMLUListElement> {}
+type NavigationMenuListProps = React.HTMLAttributes<HTMLUListElement>
 
 const NavigationMenuList = React.forwardRef<HTMLUListElement, NavigationMenuListProps>(
   ({ className, ...props }, ref) => (
@@ -115,7 +115,7 @@ interface NavigationMenuItemProps {
   children: React.ReactNode
 }
 
-const NavigationMenuItem = ({ value, children }: NavigationMenuItemProps) => {
+const NavigationMenuItem = ({ children }: NavigationMenuItemProps) => {
   return <>{children}</>
 }
 
@@ -140,7 +140,7 @@ const NavigationMenuTrigger = React.forwardRef<HTMLButtonElement, NavigationMenu
         className={cn(
           "px-4 py-2 text-sm font-bold rounded-md border-2 border-transparent transition-colors flex items-center gap-1",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -156,7 +156,7 @@ const NavigationMenuTrigger = React.forwardRef<HTMLButtonElement, NavigationMenu
 )
 NavigationMenuTrigger.displayName = "NavigationMenuTrigger"
 
-interface NavigationMenuLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {}
+type NavigationMenuLinkProps = React.AnchorHTMLAttributes<HTMLAnchorElement>
 
 const NavigationMenuLink = React.forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
   ({ className, ...props }, ref) => (
@@ -225,7 +225,7 @@ const NavigationMenuContent = React.forwardRef<HTMLDivElement, NavigationMenuCon
         ref={contentRef}
         data-navigation-menu-content
         className={cn(
-          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 neobrutalism-shadow",
+          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -240,6 +240,32 @@ const NavigationMenuContent = React.forwardRef<HTMLDivElement, NavigationMenuCon
 )
 NavigationMenuContent.displayName = "NavigationMenuContent"
 
+type NavigationMenuViewportProps = React.HTMLAttributes<HTMLDivElement>
+
+const NavigationMenuViewport = React.forwardRef<HTMLDivElement, NavigationMenuViewportProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("", className)}
+      {...props}
+    />
+  )
+)
+NavigationMenuViewport.displayName = "NavigationMenuViewport"
+
+type NavigationMenuIndicatorProps = React.HTMLAttributes<HTMLDivElement>
+
+const NavigationMenuIndicator = React.forwardRef<HTMLDivElement, NavigationMenuIndicatorProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("", className)}
+      {...props}
+    />
+  )
+)
+NavigationMenuIndicator.displayName = "NavigationMenuIndicator"
+
 export {
   NavigationMenu,
   NavigationMenuList,
@@ -247,6 +273,8 @@ export {
   NavigationMenuTrigger,
   NavigationMenuLink,
   NavigationMenuContent,
+  NavigationMenuViewport,
+  NavigationMenuIndicator,
 }`}
             jsCode={`"use client"
 
@@ -337,7 +365,7 @@ const NavigationMenuTrigger = React.forwardRef(
         className={cn(
           "px-4 py-2 text-sm font-bold rounded-md border-2 border-transparent transition-colors flex items-center gap-1",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -416,7 +444,7 @@ const NavigationMenuContent = React.forwardRef(
         ref={contentRef}
         data-navigation-menu-content
         className={cn(
-          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 neobrutalism-shadow",
+          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

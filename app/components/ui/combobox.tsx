@@ -190,7 +190,7 @@ const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxTriggerProps
           }
         }}
         className={cn(
-          "flex w-full items-center justify-between h-10 rounded-lg border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow-sm active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+          "flex w-full items-center justify-between h-10 rounded-lg border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
           className
         )}
         {...props}
@@ -232,7 +232,7 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
       <div
         ref={ref}
         className={cn(
-          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg neobrutalism-shadow overflow-hidden",
+          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}
@@ -261,7 +261,7 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
           }}
           placeholder={placeholder || searchPlaceholder}
           className={cn(
-            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 neobrutalism-shadow-none",
+            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 shadow-none",
             className
           )}
           {...props}

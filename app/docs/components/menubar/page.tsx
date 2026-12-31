@@ -99,7 +99,7 @@ const Menubar = ({ children }: MenubarProps) => {
 
   return (
     <MenubarContext.Provider value={{ activeMenu, setActiveMenu }}>
-      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background neobrutalism-shadow">
+      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background shadow-[4px_4px_0_0] shadow-foreground">
         {children}
       </div>
     </MenubarContext.Provider>
@@ -111,7 +111,7 @@ interface MenubarMenuProps {
   children: React.ReactNode
 }
 
-const MenubarMenu = ({ value, children }: MenubarMenuProps) => {
+const MenubarMenu = ({ children }: MenubarMenuProps) => {
   return <>{children}</>
 }
 
@@ -136,7 +136,7 @@ const MenubarTrigger = React.forwardRef<HTMLButtonElement, MenubarTriggerProps>(
         className={cn(
           "px-3 py-1.5 text-sm font-bold rounded-md border-2 border-transparent transition-colors",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -209,7 +209,7 @@ const MenubarContent = React.forwardRef<HTMLDivElement, MenubarContentProps>(
         ref={contentRef}
         data-menubar-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -251,7 +251,7 @@ const MenubarItem = React.forwardRef<HTMLButtonElement, MenubarItemProps>(
 )
 MenubarItem.displayName = "MenubarItem"
 
-interface MenubarLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
+type MenubarLabelProps = React.HTMLAttributes<HTMLDivElement>
 
 const MenubarLabel = React.forwardRef<HTMLDivElement, MenubarLabelProps>(
   ({ className, ...props }, ref) => (
@@ -264,7 +264,7 @@ const MenubarLabel = React.forwardRef<HTMLDivElement, MenubarLabelProps>(
 )
 MenubarLabel.displayName = "MenubarLabel"
 
-interface MenubarSeparatorProps extends React.HTMLAttributes<HTMLDivElement> {}
+type MenubarSeparatorProps = React.HTMLAttributes<HTMLDivElement>
 
 const MenubarSeparator = React.forwardRef<HTMLDivElement, MenubarSeparatorProps>(
   ({ className, ...props }, ref) => (
@@ -297,6 +297,124 @@ const MenubarShortcut = React.forwardRef<HTMLSpanElement, MenubarShortcutProps>(
 )
 MenubarShortcut.displayName = "MenubarShortcut"
 
+interface MenubarSubProps {
+  value: string
+  children: React.ReactNode
+}
+
+const MenubarSub = ({ children }: MenubarSubProps) => {
+  const childrenArray = React.Children.toArray(children)
+  const trigger = childrenArray.find((child): child is React.ReactElement<Partial<MenubarSubTriggerProps>> => {
+    if (!React.isValidElement(child) || !child?.type) return false
+    const displayName = (child.type as { displayName?: string }).displayName
+    return displayName === "MenubarSubTrigger"
+  })
+  const content = childrenArray.find((child): child is React.ReactElement<Partial<MenubarSubTriggerProps>> => {
+    if (!React.isValidElement(child) || !child?.type) return false
+    const displayName = (child.type as { displayName?: string }).displayName
+    return displayName === "MenubarSubContent"
+  })
+  
+  if (trigger && content) {
+    return React.cloneElement(trigger, {
+      submenu: content,
+      children: trigger.props.children,
+    })
+  }
+  
+  return <>{children}</>
+}
+
+interface MenubarSubTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  value: string
+  submenu?: React.ReactNode
+}
+
+const MenubarSubTrigger = React.forwardRef<HTMLButtonElement, MenubarSubTriggerProps>(
+  ({ className, children, submenu, ...props }, ref) => {
+    const [isOpen, setIsOpen] = React.useState(false)
+    const submenuRef = React.useRef<HTMLDivElement>(null)
+    const itemRef = React.useRef<HTMLButtonElement>(null)
+
+    React.useImperativeHandle(ref, () => itemRef.current as HTMLButtonElement)
+
+    React.useEffect(() => {
+      if (!isOpen || !submenuRef.current || !itemRef.current) return
+
+      const submenuEl = submenuRef.current
+      const item = itemRef.current
+      const itemRect = item.getBoundingClientRect()
+      const submenuRect = submenuEl.getBoundingClientRect()
+      const viewportWidth = window.innerWidth
+
+      let left = itemRect.right + 4
+      let top = itemRect.top
+
+      if (left + submenuRect.width > viewportWidth) {
+        left = itemRect.left - submenuRect.width - 4
+      }
+      if (left < 8) left = 8
+      if (top + submenuRect.height > window.innerHeight) {
+        top = window.innerHeight - submenuRect.height - 8
+      }
+      if (top < 8) top = 8
+
+      submenuEl.style.position = "fixed"
+      submenuEl.style.top = \`\${top}px\`
+      submenuEl.style.left = \`\${left}px\`
+    }, [isOpen])
+
+    return (
+      <>
+        <button
+          ref={itemRef}
+          onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
+          className={cn(
+            "relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm font-bold outline-none transition-colors",
+            "focus:bg-accent focus:text-accent-foreground",
+            className
+          )}
+          {...props}
+        >
+          {children}
+          {submenu && <span className="ml-auto">›</span>}
+        </button>
+        {isOpen && submenu && (
+          <div
+            ref={submenuRef}
+            className="fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground"
+            onMouseEnter={() => setIsOpen(true)}
+            onMouseLeave={() => setIsOpen(false)}
+          >
+            {submenu}
+          </div>
+        )}
+      </>
+    )
+  }
+)
+MenubarSubTrigger.displayName = "MenubarSubTrigger"
+
+interface MenubarSubContentProps extends React.HTMLAttributes<HTMLDivElement> {
+  value: string
+}
+
+const MenubarSubContent = React.forwardRef<HTMLDivElement, MenubarSubContentProps>(
+  ({ className, children, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn("min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground", className)}
+        {...props}
+      >
+        {children}
+      </div>
+    )
+  }
+)
+MenubarSubContent.displayName = "MenubarSubContent"
+
 export {
   Menubar,
   MenubarMenu,
@@ -306,6 +424,9 @@ export {
   MenubarLabel,
   MenubarSeparator,
   MenubarShortcut,
+  MenubarSub,
+  MenubarSubTrigger,
+  MenubarSubContent,
 }`}
             jsCode={`"use client"
 
@@ -366,7 +487,7 @@ const Menubar = ({ children }) => {
 
   return (
     <MenubarContext.Provider value={{ activeMenu, setActiveMenu }}>
-      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background neobrutalism-shadow">
+      <div className="flex items-center gap-1 border-2 border-foreground rounded-md p-1 bg-background shadow-[4px_4px_0_0] shadow-foreground">
         {children}
       </div>
     </MenubarContext.Provider>
@@ -394,7 +515,7 @@ const MenubarTrigger = React.forwardRef(
         className={cn(
           "px-3 py-1.5 text-sm font-bold rounded-md border-2 border-transparent transition-colors",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -462,7 +583,7 @@ const MenubarContent = React.forwardRef(
         ref={contentRef}
         data-menubar-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background p-1 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

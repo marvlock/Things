@@ -60,17 +60,18 @@ interface DatePickerProps {
   value?: Date
   defaultValue?: Date
   onValueChange?: (date: Date | undefined) => void
-  placeholder?: string
   disabled?: boolean
   children: React.ReactNode
   className?: string
 }
 
 const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
-  ({ value: controlledValue, defaultValue, onValueChange, placeholder = "Pick a date", disabled = false, children, className, ...props }, ref) => {
+  ({ value: controlledValue, defaultValue, onValueChange, disabled = false, children, className, ...props }, ref) => {
     const [uncontrolledValue, setUncontrolledValue] = React.useState<Date | undefined>(defaultValue)
     const [open, setOpen] = React.useState(false)
     const containerRef = React.useRef<HTMLDivElement>(null)
+
+    React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement)
 
     const isControlled = controlledValue !== undefined
     const value = isControlled ? controlledValue : uncontrolledValue
@@ -81,20 +82,33 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
         setUncontrolledValue(newValue)
       }
       onValueChange?.(newValue)
-      setOpen(false)
+      if (newValue !== undefined) {
+        setOpen(false)
+      }
     }, [disabled, isControlled, onValueChange])
 
     React.useEffect(() => {
       if (!open) return
 
       const handleClickOutside = (event: MouseEvent) => {
-        if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
+        const target = event.target as Node
+        const portalContent = document.querySelector('[data-date-picker-content]')
+        const isClickInsideContainer = containerRef.current?.contains(target)
+        const isClickInsidePortal = portalContent?.contains(target)
+        
+        if (!isClickInsideContainer && !isClickInsidePortal) {
           setOpen(false)
         }
       }
 
-      document.addEventListener("mousedown", handleClickOutside)
-      return () => document.removeEventListener("mousedown", handleClickOutside)
+      const timeoutId = setTimeout(() => {
+        document.addEventListener("mousedown", handleClickOutside, true)
+      }, 100)
+
+      return () => {
+        clearTimeout(timeoutId)
+        document.removeEventListener("mousedown", handleClickOutside, true)
+      }
     }, [open])
 
     React.useEffect(() => {
@@ -126,7 +140,7 @@ const DatePicker = React.forwardRef<HTMLDivElement, DatePickerProps>(
 )
 DatePicker.displayName = "DatePicker"
 
-interface DatePickerInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+type DatePickerInputProps = React.InputHTMLAttributes<HTMLInputElement>
 
 const DatePickerInput = React.forwardRef<HTMLInputElement, DatePickerInputProps>(
   ({ className, placeholder, ...props }, ref) => {
@@ -179,11 +193,11 @@ const DatePickerInput = React.forwardRef<HTMLInputElement, DatePickerInputProps>
 )
 DatePickerInput.displayName = "DatePickerInput"
 
-interface DatePickerContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+type DatePickerContentProps = React.HTMLAttributes<HTMLDivElement>
 
 const DatePickerContent = React.forwardRef<HTMLDivElement, DatePickerContentProps>(
   ({ className, ...props }, ref) => {
-    const { open, setOpen, value, setValue } = useDatePicker()
+    const { open, value, setValue } = useDatePicker()
     const contentRef = React.useRef<HTMLDivElement>(null)
 
     React.useImperativeHandle(ref, () => contentRef.current as HTMLDivElement)
@@ -222,20 +236,26 @@ const DatePickerContent = React.forwardRef<HTMLDivElement, DatePickerContentProp
 
     if (!open) return null
 
+    const handleCalendarChange = (date: Date | undefined) => {
+      setValue(date)
+    }
+
     const content = (
       <div
         ref={contentRef}
+        data-date-picker-content
         className={cn(
-          "absolute z-50 rounded-lg border-2 border-foreground bg-background neobrutalism-shadow",
+          "absolute z-50 rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
+        onMouseDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
         {...props}
       >
         <div className="bg-background text-foreground">
           <Calendar
             value={value}
-            onValueChange={setValue}
+            onValueChange={handleCalendarChange}
             className="bg-background text-foreground [&_button]:bg-background [&_button]:text-foreground [&_button:hover]:bg-muted [&_button[disabled]]:bg-muted/50 [&_button[disabled]]:text-muted-foreground"
           />
         </div>
@@ -403,7 +423,7 @@ const DatePickerContent = React.forwardRef(
       <div
         ref={ref}
         className={cn(
-          "absolute z-50 rounded-lg border-2 border-foreground bg-background neobrutalism-shadow",
+          "absolute z-50 rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onClick={(e) => e.stopPropagation()}

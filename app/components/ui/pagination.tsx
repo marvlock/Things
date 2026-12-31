@@ -134,7 +134,7 @@ const PaginationItem = React.forwardRef<HTMLButtonElement, PaginationLinkProps>(
       className={cn(
         "flex h-10 w-10 items-center justify-center rounded-md border-2 border-foreground text-sm font-bold transition-colors",
         isActive
-          ? "bg-primary text-primary-foreground neobrutalism-shadow-sm"
+          ? "bg-primary text-primary-foreground shadow-[2px_2px_0_0] shadow-foreground"
           : "bg-background hover:bg-muted",
         className
       )}

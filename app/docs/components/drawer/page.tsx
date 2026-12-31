@@ -121,11 +121,11 @@ const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref,
         ...props,
-      } as any)
+      })
     }
 
     return (
@@ -142,13 +142,24 @@ const DrawerTrigger = React.forwardRef<HTMLButtonElement, DrawerTriggerProps>(
 )
 DrawerTrigger.displayName = "DrawerTrigger"
 
-interface DrawerContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+type DrawerContentProps = React.HTMLAttributes<HTMLDivElement>
 
 const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
   ({ className, children, ...props }, ref) => {
     const { open, onOpenChange, side } = useDrawer()
+    const [isAnimating, setIsAnimating] = React.useState(false)
 
-    if (!open) return null
+    React.useEffect(() => {
+      if (open) {
+        requestAnimationFrame(() => {
+          setIsAnimating(true)
+        })
+      } else {
+        setIsAnimating(false)
+      }
+    }, [open])
+
+    if (!open && !isAnimating) return null
 
     const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
       if (e.target === e.currentTarget) {
@@ -170,21 +181,18 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
       }
     }
 
-    const getTransform = () => {
-      if (!open) {
-        switch (side) {
-          case "top":
-            return "translateY(-100%)"
-          case "bottom":
-            return "translateY(100%)"
-          case "left":
-            return "translateX(-100%)"
-          case "right":
-          default:
-            return "translateX(100%)"
-        }
+    const getInitialTransform = () => {
+      switch (side) {
+        case "top":
+          return "translateY(-100%)"
+        case "bottom":
+          return "translateY(100%)"
+        case "left":
+          return "translateX(-100%)"
+        case "right":
+        default:
+          return "translateX(100%)"
       }
-      return "translateX(0) translateY(0)"
     }
 
     const content = (
@@ -192,16 +200,16 @@ const DrawerContent = React.forwardRef<HTMLDivElement, DrawerContentProps>(
         className="fixed inset-0 z-50"
         onClick={handleBackdropClick}
       >
-        <div className="fixed inset-0 bg-black/50" />
+        <div className="fixed inset-0 bg-black/50 transition-opacity duration-300" style={{ opacity: open ? 1 : 0 }} />
         <div
           ref={ref}
           className={cn(
-            "fixed z-50 bg-background p-6 neobrutalism-shadow overflow-y-auto transition-transform duration-300 ease-out",
+            "fixed z-50 bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground overflow-y-auto transition-transform duration-300 ease-out",
             getSideClasses(),
             className
           )}
           style={{
-            transform: open ? "translateX(0) translateY(0)" : getTransform(),
+            transform: open ? "translateX(0) translateY(0)" : getInitialTransform(),
           }}
           onClick={(e) => e.stopPropagation()}
           {...props}
@@ -453,7 +461,7 @@ const DrawerContent = React.forwardRef(
         <div
           ref={ref}
           className={cn(
-            "fixed z-50 bg-background p-6 neobrutalism-shadow overflow-y-auto transition-transform duration-300 ease-out",
+            "fixed z-50 bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground overflow-y-auto transition-transform duration-300 ease-out",
             getSideClasses(),
             className
           )}

@@ -158,7 +158,7 @@ const ToastItem = ({ toast, onDismiss }: ToastItemProps) => {
   return (
     <div
       className={cn(
-        "flex items-start gap-3 rounded-lg border-2 p-4 neobrutalism-shadow transition-all",
+        "flex items-start gap-3 rounded-lg border-2 p-4 shadow-[4px_4px_0_0] shadow-foreground transition-all",
         getVariantClasses()
       )}
     >

@@ -28,7 +28,7 @@ const ImageCard = React.forwardRef<HTMLDivElement, ImageCardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg border-2 border-foreground bg-card text-card-foreground neobrutalism-shadow overflow-hidden",
+          "rounded-lg border-2 border-foreground bg-card text-card-foreground shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}

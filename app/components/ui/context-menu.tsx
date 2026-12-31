@@ -261,7 +261,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
               ref={(el) => {
                 submenuRefs.current[item.id] = el
               }}
-              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1"
+              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1"
             >
               {item.submenu.map((subItem, subIndex) => renderItem(subItem, subIndex))}
             </div>
@@ -274,7 +274,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
       <div
         ref={menuRef}
         className={cn(
-          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}

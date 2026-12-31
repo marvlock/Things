@@ -1,334 +1,813 @@
 {
-  "$schema": "https://ui.shadcn.com/schema.json",
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "things",
+  "homepage": "https://things.marvlock.com",
   "items": [
     {
-      "name": "markdown",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/markdown.json"
-      ]
-    },
-    {
-      "name": "textarea",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/textarea.json"
-      ]
-    },
-    {
-      "name": "tabs",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/tabs.json"
-      ]
+      "name": "theme",
+      "type": "registry:theme",
+      "cssVars": {
+        "light": {
+          "background": "45 33% 98%",
+          "foreground": "0 0% 3.9%",
+          "card": "0 0% 100%",
+          "card-foreground": "0 0% 3.9%",
+          "popover": "0 0% 100%",
+          "popover-foreground": "0 0% 3.9%",
+          "primary": "262 68% 54%",
+          "primary-foreground": "0 0% 98%",
+          "secondary": "50 100% 71%",
+          "secondary-foreground": "0 0% 9%",
+          "muted": "260 24% 94%",
+          "muted-foreground": "0 0% 45.1%",
+          "accent": "162 71% 78%",
+          "accent-foreground": "0 0% 9%",
+          "destructive": "0 84.2% 60.2%",
+          "destructive-foreground": "0 0% 98%",
+          "border": "0 0% 89.8%",
+          "input": "0 0% 89.8%",
+          "ring": "0 0% 3.9%",
+          "radius": "0.5rem",
+          "chart-1": "12 76% 61%",
+          "chart-2": "173 58% 39%",
+          "chart-3": "197 37% 24%",
+          "chart-4": "43 74% 66%",
+          "chart-5": "27 87% 67%",
+          "sidebar": "0 0% 98%",
+          "sidebar-foreground": "240 5.3% 26.1%",
+          "sidebar-primary": "240 5.9% 10%",
+          "sidebar-primary-foreground": "0 0% 98%",
+          "sidebar-accent": "240 4.8% 95.9%",
+          "sidebar-accent-foreground": "240 5.9% 10%",
+          "sidebar-border": "220 13% 91%",
+          "sidebar-ring": "217.2 91.2% 59.8%"
+        },
+        "dark": {
+          "background": "0 0% 3.9%",
+          "foreground": "0 0% 98%",
+          "card": "0 0% 3.9%",
+          "card-foreground": "0 0% 98%",
+          "popover": "0 0% 3.9%",
+          "popover-foreground": "0 0% 98%",
+          "primary": "0 0% 98%",
+          "primary-foreground": "0 0% 9%",
+          "secondary": "0 0% 14.9%",
+          "secondary-foreground": "0 0% 98%",
+          "muted": "0 0% 14.9%",
+          "muted-foreground": "0 0% 63.9%",
+          "accent": "0 0% 14.9%",
+          "accent-foreground": "0 0% 98%",
+          "destructive": "0 62.8% 30.6%",
+          "destructive-foreground": "0 0% 98%",
+          "border": "0 0% 14.9%",
+          "input": "0 0% 14.9%",
+          "ring": "0 0% 83.1%",
+          "chart-1": "220 70% 50%",
+          "chart-2": "160 60% 45%",
+          "chart-3": "30 80% 55%",
+          "chart-4": "280 65% 60%",
+          "chart-5": "340 75% 55%",
+          "sidebar": "240 5.9% 10%",
+          "sidebar-foreground": "240 4.8% 95.9%",
+          "sidebar-primary": "224.3 76.3% 48%",
+          "sidebar-primary-foreground": "0 0% 100%",
+          "sidebar-accent": "240 3.7% 15.9%",
+          "sidebar-accent-foreground": "240 4.8% 95.9%",
+          "sidebar-border": "240 3.7% 15.9%",
+          "sidebar-ring": "217.2 91.2% 59.8%"
+        }
+      }
     },
     {
       "name": "accordion",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/accordion.json"
-      ]
-    },
-    {
-      "name": "input-otp",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/input-otp.json"
-      ]
-    },
-    {
-      "name": "label",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/label.json"
-      ]
-    },
-    {
-      "name": "image-card",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/image-card.json"
-      ]
-    },
-    {
-      "name": "menubar",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/menubar.json"
-      ]
-    },
-    {
-      "name": "badge",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/badge.json"
-      ]
-    },
-    {
-      "name": "navigation-menu",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/navigation-menu.json"
-      ]
-    },
-    {
-      "name": "sheet",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/sheet.json"
-      ]
-    },
-    {
-      "name": "drawer",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/drawer.json"
-      ]
-    },
-    {
-      "name": "checkbox",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/checkbox.json"
-      ]
-    },
-    {
-      "name": "data-table",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/data-table.json"
-      ]
-    },
-    {
-      "name": "alert",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/alert.json"
-      ]
-    },
-    {
-      "name": "combobox",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/combobox.json"
-      ]
-    },
-    {
-      "name": "skeleton",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/skeleton.json"
-      ]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/tooltip.json"
-      ]
-    },
-    {
-      "name": "progress",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/progress.json"
-      ]
-    },
-    {
-      "name": "carousel",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/carousel.json"
-      ]
-    },
-    {
-      "name": "button",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/button.json"
-      ]
-    },
-    {
-      "name": "pagination",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/pagination.json"
-      ]
-    },
-    {
-      "name": "slider",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/slider.json"
-      ]
-    },
-    {
-      "name": "select",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/select.json"
-      ]
-    },
-    {
-      "name": "switch",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/switch.json"
-      ]
-    },
-    {
-      "name": "dropdown-menu",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/dropdown-menu.json"
+        {
+          "path": "ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/accordion.tsx"
+        }
       ]
     },
     {
       "name": "alert-dialog",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/alert-dialog.json"
+        {
+          "path": "ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert-dialog.tsx"
+        }
       ]
     },
     {
-      "name": "dialog",
+      "name": "alert",
       "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/dialog.json"
-      ]
-    },
-    {
-      "name": "context-menu",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/context-menu.json"
-      ]
-    },
-    {
-      "name": "scroll-area",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/scroll-area.json"
-      ]
-    },
-    {
-      "name": "date-picker",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/date-picker.json"
-      ]
-    },
-    {
-      "name": "input",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/input.json"
+        {
+          "path": "ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        }
       ]
     },
     {
       "name": "avatar",
       "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/avatar.json"
+        {
+          "path": "ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/avatar.tsx"
+        }
       ]
     },
     {
-      "name": "table",
+      "name": "badge",
       "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/table.json"
-      ]
-    },
-    {
-      "name": "sonner",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/sonner.json"
-      ]
-    },
-    {
-      "name": "collapsible",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/collapsible.json"
-      ]
-    },
-    {
-      "name": "card",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/card.json"
-      ]
-    },
-    {
-      "name": "form",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/form.json"
-      ]
-    },
-    {
-      "name": "calendar",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/calendar.json"
-      ]
-    },
-    {
-      "name": "popover",
-      "type": "registry:ui",
-      "files": [
-        "registry/ui/popover.json"
+        {
+          "path": "ui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/badge.tsx"
+        }
       ]
     },
     {
       "name": "breadcrumb",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/breadcrumb.json"
+        {
+          "path": "ui/breadcrumb.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/breadcrumb.tsx"
+        }
       ]
     },
     {
-      "name": "radio-group",
+      "name": "button",
       "type": "registry:ui",
+      "dependencies": [
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/radio-group.json"
+        {
+          "path": "ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
       ]
     },
     {
-      "name": "resizable",
+      "name": "calendar",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/resizable.json"
+        {
+          "path": "ui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/calendar.tsx"
+        }
       ]
     },
     {
-      "name": "hover-card",
+      "name": "card",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/hover-card.json"
+        {
+          "path": "ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
       ]
     },
     {
-      "name": "marquee",
+      "name": "carousel",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/marquee.json"
+        {
+          "path": "ui/carousel.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/carousel.tsx"
+        }
       ]
     },
     {
-      "name": "sidebar",
+      "name": "checkbox",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
       "files": [
-        "registry/ui/sidebar.json"
+        {
+          "path": "ui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/checkbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/input.json"
+      ],
+      "files": [
+        {
+          "path": "ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
+        }
       ]
     },
     {
       "name": "command",
       "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/input.json"
+      ],
       "files": [
-        "registry/ui/command.json"
+        {
+          "path": "ui/command.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/button.json",
+        "https://things.marvlock.com/registry/ui/checkbox.json",
+        "https://things.marvlock.com/registry/ui/dropdown-menu.json",
+        "https://things.marvlock.com/registry/ui/input.json"
+      ],
+      "files": [
+        {
+          "path": "ui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/calendar.json",
+        "https://things.marvlock.com/registry/ui/input.json"
+      ],
+      "files": [
+        {
+          "path": "ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/dropdown-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/label.json"
+      ],
+      "files": [
+        {
+          "path": "ui/form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/hover-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-card",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/image-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input-otp",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/input-otp.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input-otp.tsx"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/label.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/label.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "react-markdown",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/markdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/markdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/marquee.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/menubar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/menubar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/navigation-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/navigation-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/radio-group.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/radio-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resizable",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/resizable.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/scroll-area.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/skeleton.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/slider.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "registryDependencies": [
+        "https://things.marvlock.com/registry/ui/button.json"
+      ],
+      "files": [
+        {
+          "path": "ui/sonner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/sonner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/table.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tabs.tsx"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/textarea.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "ui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/tooltip.tsx"
+        }
       ]
     }
   ]

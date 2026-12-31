@@ -71,7 +71,7 @@ const useContextMenu = () => {
 
 export interface ContextMenuItem {
   id: string
-  label: string
+  label?: string
   shortcut?: string
   disabled?: boolean
   checked?: boolean
@@ -93,6 +93,7 @@ const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
     const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
     const [position, setPosition] = React.useState<{ x: number; y: number } | null>(null)
     const [selectedIndex, setSelectedIndex] = React.useState(-1)
+    const [, setHoveredSubmenu] = React.useState<string | null>(null)
 
     const isControlled = controlledOpen !== undefined
     const open = isControlled ? controlledOpen : uncontrolledOpen
@@ -105,6 +106,7 @@ const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
       if (!newOpen) {
         setPosition(null)
         setSelectedIndex(-1)
+        setHoveredSubmenu(null)
       }
     }, [isControlled, onOpenChange])
 
@@ -144,7 +146,7 @@ const ContextMenu = React.forwardRef<HTMLDivElement, ContextMenuProps>(
 )
 ContextMenu.displayName = "ContextMenu"
 
-interface ContextMenuTriggerProps extends React.HTMLAttributes<HTMLDivElement> {}
+type ContextMenuTriggerProps = React.HTMLAttributes<HTMLDivElement>
 
 const ContextMenuTrigger = React.forwardRef<HTMLDivElement, ContextMenuTriggerProps>(
   ({ className, children, ...props }, ref) => {
@@ -177,7 +179,7 @@ interface ContextMenuContentProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentProps>(
   ({ className, items, ...props }, ref) => {
-    const { open, position, setOpen } = useContextMenu()
+    const { open, position, setOpen, setSelectedIndex } = useContextMenu()
     const [hoveredSubmenu, setHoveredSubmenu] = React.useState<string | null>(null)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const submenuRefs = React.useRef<Record<string, HTMLDivElement | null>>({})
@@ -216,7 +218,6 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
 
       const rect = submenu.getBoundingClientRect()
       const viewportWidth = window.innerWidth
-      const viewportHeight = window.innerHeight
 
       let x = position?.x || 0
       const menuWidth = menuRef.current?.offsetWidth || 0
@@ -229,7 +230,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
 
       submenu.style.left = \`\${x}px\`
       submenu.style.top = \`\${position?.y || 0}px\`
-    }, [hoveredSubmenu, position])
+    }, [position, hoveredSubmenu])
 
     if (!open || !position) return null
 
@@ -261,6 +262,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
             }}
             onMouseEnter={() => {
               if (!isDisabled) {
+                setSelectedIndex(index)
                 if (hasSubmenu) {
                   setHoveredSubmenu(item.id)
                 } else {
@@ -285,7 +287,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
                 </span>
               )}
               {item.icon && <span className="flex-shrink-0">{item.icon}</span>}
-              <span className="flex-1 truncate">{item.label}</span>
+              <span className="flex-1 truncate">{item.label || ""}</span>
             </div>
             <div className="flex items-center gap-4 ml-4">
               {item.shortcut && (
@@ -305,7 +307,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
               ref={(el) => {
                 submenuRefs.current[item.id] = el
               }}
-              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1"
+              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1"
             >
               {item.submenu.map((subItem, subIndex) => renderItem(subItem, subIndex))}
             </div>
@@ -318,7 +320,7 @@ const ContextMenuContent = React.forwardRef<HTMLDivElement, ContextMenuContentPr
       <div
         ref={menuRef}
         className={cn(
-          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}
@@ -561,7 +563,7 @@ const ContextMenuContent = React.forwardRef(
               ref={(el) => {
                 submenuRefs.current[item.id] = el
               }}
-              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1"
+              className="fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1"
             >
               {item.submenu.map((subItem, subIndex) => renderItem(subItem, subIndex))}
             </div>
@@ -574,7 +576,7 @@ const ContextMenuContent = React.forwardRef(
       <div
         ref={menuRef}
         className={cn(
-          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[200px] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}

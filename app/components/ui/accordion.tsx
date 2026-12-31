@@ -87,7 +87,7 @@ const AccordionItem = React.forwardRef<HTMLDivElement, AccordionItemProps>(
       <AccordionItemContext.Provider value={{ value, triggerId, panelId }}>
         <div
           ref={ref}
-          className={cn("border-2 border-foreground rounded-lg neobrutalism-shadow overflow-hidden", className)}
+          className={cn("border-2 border-foreground rounded-lg shadow-[4px_4px_0_0] shadow-foreground overflow-hidden", className)}
           {...props}
         >
           {children}

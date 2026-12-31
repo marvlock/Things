@@ -29,7 +29,7 @@ const Switch = React.forwardRef<HTMLInputElement, SwitchProps>(
     return (
       <label
         className={cn(
-          "relative inline-flex h-6 w-11 items-center rounded-full border-2 border-foreground transition-all cursor-pointer neobrutalism-shadow-sm",
+          "relative inline-flex h-6 w-11 items-center rounded-full border-2 border-foreground transition-all cursor-pointer shadow-[2px_2px_0_0] shadow-foreground",
           isChecked ? "bg-primary" : "bg-muted",
           disabled && "opacity-50 cursor-not-allowed",
           className

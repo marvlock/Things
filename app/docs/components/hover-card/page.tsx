@@ -37,7 +37,9 @@ import { cn } from "@/lib/utils"
 interface HoverCardContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
+  handleOpen: () => void
+  handleClose: () => void
 }
 
 const HoverCardContext = React.createContext<HoverCardContextValue | undefined>(undefined)
@@ -59,9 +61,50 @@ interface HoverCardProps {
 const HoverCard = ({ openDelay = 200, closeDelay = 200, children }: HoverCardProps) => {
   const [open, setOpen] = React.useState(false)
   const triggerRef = React.useRef<HTMLElement>(null)
+  const openTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+  const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+
+  const handleOpen = React.useCallback(() => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current)
+      closeTimeoutRef.current = null
+    }
+    if (openTimeoutRef.current) {
+      clearTimeout(openTimeoutRef.current)
+    }
+    openTimeoutRef.current = setTimeout(() => {
+      setOpen(true)
+      openTimeoutRef.current = null
+    }, openDelay)
+  }, [openDelay])
+
+  const handleClose = React.useCallback(() => {
+    if (openTimeoutRef.current) {
+      clearTimeout(openTimeoutRef.current)
+      openTimeoutRef.current = null
+    }
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current)
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setOpen(false)
+      closeTimeoutRef.current = null
+    }, closeDelay)
+  }, [closeDelay])
+
+  React.useEffect(() => {
+    return () => {
+      if (openTimeoutRef.current) {
+        clearTimeout(openTimeoutRef.current)
+      }
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current)
+      }
+    }
+  }, [])
 
   return (
-    <HoverCardContext.Provider value={{ open, setOpen, triggerRef }}>
+    <HoverCardContext.Provider value={{ open, setOpen, triggerRef, handleOpen, handleClose }}>
       {children}
     </HoverCardContext.Provider>
   )
@@ -73,39 +116,42 @@ interface HoverCardTriggerProps extends React.HTMLAttributes<HTMLElement> {
 
 const HoverCardTrigger = React.forwardRef<HTMLElement, HoverCardTriggerProps>(
   ({ className, children, asChild, ...props }, ref) => {
-    const { setOpen, triggerRef: contextTriggerRef } = useHoverCard()
+    const { handleOpen, handleClose, triggerRef } = useHoverCard()
     const localTriggerRef = React.useRef<HTMLElement>(null)
 
     React.useImperativeHandle(ref, () => localTriggerRef.current as HTMLElement)
 
     React.useEffect(() => {
       if (localTriggerRef.current) {
-        contextTriggerRef.current = localTriggerRef.current
+        ;(triggerRef as React.MutableRefObject<HTMLElement | null>).current = localTriggerRef.current
       }
-    }, [contextTriggerRef])
+    }, [triggerRef])
 
-    const handleMouseEnter = () => {
-      setOpen(true)
-    }
-
-    const handleMouseLeave = () => {
-      setOpen(false)
-    }
-
-    if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
-        onMouseEnter: handleMouseEnter,
-        onMouseLeave: handleMouseLeave,
+    if (asChild && React.isValidElement<React.HTMLAttributes<HTMLElement>>(children)) {
+      const childProps = {
+        onMouseEnter: (e: React.MouseEvent<HTMLElement>) => {
+          handleOpen()
+          if (children.props.onMouseEnter) {
+            children.props.onMouseEnter(e)
+          }
+        },
+        onMouseLeave: (e: React.MouseEvent<HTMLElement>) => {
+          handleClose()
+          if (children.props.onMouseLeave) {
+            children.props.onMouseLeave(e)
+          }
+        },
         ref: localTriggerRef,
         ...props,
-      } as any)
+      }
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, childProps)
     }
 
     return (
       <span
-        ref={localTriggerRef as any}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        ref={localTriggerRef}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleClose}
         className={cn("cursor-pointer", className)}
         {...props}
       >
@@ -124,7 +170,7 @@ interface HoverCardContentProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>(
   ({ className, align = "center", side = "bottom", sideOffset = 4, children, ...props }, ref) => {
-    const { open, triggerRef } = useHoverCard()
+    const { open, triggerRef, handleOpen, handleClose } = useHoverCard()
     const contentRef = React.useRef<HTMLDivElement>(null)
     const [isVisible, setIsVisible] = React.useState(false)
 
@@ -140,65 +186,69 @@ const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>
     }, [open])
 
     React.useEffect(() => {
-      if (!open || !contentRef.current || !triggerRef.current) return
+      if (!isVisible || !contentRef.current || !triggerRef.current) return
 
       const content = contentRef.current
       const trigger = triggerRef.current
 
-      const triggerRect = trigger.getBoundingClientRect()
-      const contentRect = content.getBoundingClientRect()
-      const viewportWidth = window.innerWidth
-      const viewportHeight = window.innerHeight
+      requestAnimationFrame(() => {
+        if (!content || !trigger) return
 
-      let top = 0
-      let left = 0
+        const triggerRect = trigger.getBoundingClientRect()
+        const contentRect = content.getBoundingClientRect()
+        const viewportWidth = window.innerWidth
+        const viewportHeight = window.innerHeight
 
-      switch (side) {
-        case "top":
-          top = triggerRect.top - contentRect.height - sideOffset
-          break
-        case "bottom":
-          top = triggerRect.bottom + sideOffset
-          break
-        case "left":
-          top = triggerRect.top + (triggerRect.height - contentRect.height) / 2
-          break
-        case "right":
-          top = triggerRect.top + (triggerRect.height - contentRect.height) / 2
-          break
-      }
+        let top = 0
+        let left = 0
 
-      switch (align) {
-        case "start":
-          left = triggerRect.left
-          break
-        case "center":
-          left = triggerRect.left + (triggerRect.width - contentRect.width) / 2
-          break
-        case "end":
-          left = triggerRect.right - contentRect.width
-          break
-      }
+        switch (side) {
+          case "top":
+            top = triggerRect.top - contentRect.height - sideOffset
+            break
+          case "bottom":
+            top = triggerRect.bottom + sideOffset
+            break
+          case "left":
+            top = triggerRect.top + (triggerRect.height - contentRect.height) / 2
+            break
+          case "right":
+            top = triggerRect.top + (triggerRect.height - contentRect.height) / 2
+            break
+        }
 
-      if (side === "left") {
-        left = triggerRect.left - contentRect.width - sideOffset
-      } else if (side === "right") {
-        left = triggerRect.right + sideOffset
-      }
+        switch (align) {
+          case "start":
+            left = triggerRect.left
+            break
+          case "center":
+            left = triggerRect.left + (triggerRect.width - contentRect.width) / 2
+            break
+          case "end":
+            left = triggerRect.right - contentRect.width
+            break
+        }
 
-      if (left + contentRect.width > viewportWidth) {
-        left = viewportWidth - contentRect.width - 8
-      }
-      if (left < 8) left = 8
-      if (top + contentRect.height > viewportHeight) {
-        top = viewportHeight - contentRect.height - 8
-      }
-      if (top < 8) top = 8
+        if (side === "left") {
+          left = triggerRect.left - contentRect.width - sideOffset
+        } else if (side === "right") {
+          left = triggerRect.right + sideOffset
+        }
 
-      content.style.position = "fixed"
-      content.style.top = \`\${top}px\`
-      content.style.left = \`\${left}px\`
-    }, [open, align, side, sideOffset, triggerRef])
+        if (left + contentRect.width > viewportWidth) {
+          left = viewportWidth - contentRect.width - 8
+        }
+        if (left < 8) left = 8
+        if (top + contentRect.height > viewportHeight) {
+          top = viewportHeight - contentRect.height - 8
+        }
+        if (top < 8) top = 8
+
+        content.style.position = "fixed"
+        content.style.top = \`\${top}px\`
+        content.style.left = \`\${left}px\`
+      })
+    }, [isVisible, align, side, sideOffset, triggerRef])
 
     if (!isVisible) return null
 
@@ -207,11 +257,13 @@ const HoverCardContent = React.forwardRef<HTMLDivElement, HoverCardContentProps>
         ref={contentRef}
         data-hover-card-content
         className={cn(
-          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           "transition-opacity duration-200",
           open ? "opacity-100" : "opacity-0",
           className
         )}
+        onMouseEnter={handleOpen}
+        onMouseLeave={handleClose}
         {...props}
       >
         {children}
@@ -385,7 +437,7 @@ const HoverCardContent = React.forwardRef(
         ref={contentRef}
         data-hover-card-content
         className={cn(
-          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 neobrutalism-shadow",
+          "fixed z-50 w-64 rounded-md border-2 border-foreground bg-background p-4 shadow-[4px_4px_0_0] shadow-foreground",
           "transition-opacity duration-200",
           open ? "opacity-100" : "opacity-0",
           className

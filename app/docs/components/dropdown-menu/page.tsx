@@ -41,7 +41,8 @@ import { cn } from "@/lib/utils"
 interface DropdownMenuContextValue {
   open: boolean
   setOpen: (open: boolean) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.MutableRefObject<HTMLElement | null>
+  contentId: string
 }
 
 const DropdownMenuContext = React.createContext<DropdownMenuContextValue | undefined>(undefined)
@@ -61,6 +62,7 @@ interface DropdownMenuProps {
 }
 
 const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }: DropdownMenuProps) => {
+  const contentId = React.useId()
   const [uncontrolledOpen, setUncontrolledOpen] = React.useState(false)
   const triggerRef = React.useRef<HTMLElement | null>(null)
 
@@ -106,7 +108,7 @@ const DropdownMenu = ({ open: controlledOpen, onOpenChange, children }: Dropdown
   }, [open, handleOpenChange])
 
   return (
-    <DropdownMenuContext.Provider value={{ open, setOpen: handleOpenChange, triggerRef }}>
+    <DropdownMenuContext.Provider value={{ open, setOpen: handleOpenChange, triggerRef, contentId }}>
       {children}
     </DropdownMenuContext.Provider>
   )
@@ -118,7 +120,7 @@ interface DropdownMenuTriggerProps extends React.ButtonHTMLAttributes<HTMLButton
 
 const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTriggerProps>(
   ({ className, children, onClick, asChild, ...props }, ref) => {
-    const { open, setOpen, triggerRef: contextTriggerRef } = useDropdownMenu()
+    const { open, setOpen, triggerRef: contextTriggerRef, contentId } = useDropdownMenu()
     const localTriggerRef = React.useRef<HTMLButtonElement>(null)
 
     React.useImperativeHandle(ref, () => localTriggerRef.current as HTMLButtonElement)
@@ -130,23 +132,30 @@ const DropdownMenuTrigger = React.forwardRef<HTMLButtonElement, DropdownMenuTrig
     }, [contextTriggerRef])
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-      setOpen(!open)
       onClick?.(e)
+      if (!e.defaultPrevented) setOpen(!open)
     }
 
     if (asChild && React.isValidElement(children)) {
-      return React.cloneElement(children, {
+      return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
         onClick: handleClick,
         ref: localTriggerRef,
         "data-dropdown-menu-trigger": true,
+        "aria-haspopup": "menu",
+        "aria-expanded": open,
+        "aria-controls": contentId,
         ...props,
-      } as any)
+      })
     }
 
     return (
       <button
         ref={localTriggerRef}
+        type="button"
         data-dropdown-menu-trigger
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={contentId}
         onClick={handleClick}
         className={className}
         {...props}
@@ -164,7 +173,7 @@ interface DropdownMenuContentProps extends React.HTMLAttributes<HTMLDivElement> 
 
 const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContentProps>(
   ({ className, align = "start", children, ...props }, ref) => {
-    const { open, setOpen, triggerRef } = useDropdownMenu()
+    const { open, setOpen, triggerRef, contentId } = useDropdownMenu()
     const contentRef = React.useRef<HTMLDivElement>(null)
 
     React.useImperativeHandle(ref, () => contentRef.current as HTMLDivElement)
@@ -208,13 +217,34 @@ const DropdownMenuContent = React.forwardRef<HTMLDivElement, DropdownMenuContent
     const content = (
       <div
         ref={contentRef}
+        id={contentId}
+        role="menu"
+        aria-orientation="vertical"
         data-dropdown-menu-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}
         onMouseDown={(e) => e.stopPropagation()}
+        onKeyDown={(event) => {
+          const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]:not(:disabled)'))
+          const currentIndex = items.indexOf(document.activeElement as HTMLButtonElement)
+          const nextIndex = event.key === "ArrowDown" ? (currentIndex + 1) % items.length
+            : event.key === "ArrowUp" ? (currentIndex - 1 + items.length) % items.length
+            : event.key === "Home" ? 0
+            : event.key === "End" ? items.length - 1
+            : -1
+
+          if (nextIndex >= 0 && items.length > 0) {
+            event.preventDefault()
+            items[nextIndex].focus()
+          } else if (event.key === "Escape") {
+            event.preventDefault()
+            setOpen(false)
+            triggerRef.current?.focus()
+          }
+        }}
         {...props}
       >
         {children}
@@ -246,8 +276,9 @@ const DropdownMenuItem = React.forwardRef<HTMLButtonElement, DropdownMenuItemPro
     return (
       <button
         ref={ref}
+        type="button"
+        role="menuitem"
         onClick={handleClick}
-        onMouseDown={(e) => e.preventDefault()}
         className={cn(
           "relative flex w-full cursor-pointer select-none items-center rounded-sm px-2 py-1.5 text-sm font-bold outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground disabled:pointer-events-none disabled:opacity-50",
           inset && "pl-8",
@@ -260,7 +291,7 @@ const DropdownMenuItem = React.forwardRef<HTMLButtonElement, DropdownMenuItemPro
 )
 DropdownMenuItem.displayName = "DropdownMenuItem"
 
-interface DropdownMenuLabelProps extends React.HTMLAttributes<HTMLDivElement> {}
+type DropdownMenuLabelProps = React.HTMLAttributes<HTMLDivElement>
 
 const DropdownMenuLabel = React.forwardRef<HTMLDivElement, DropdownMenuLabelProps>(
   ({ className, ...props }, ref) => (
@@ -285,7 +316,7 @@ const DropdownMenuSeparator = React.forwardRef<
 ))
 DropdownMenuSeparator.displayName = "DropdownMenuSeparator"
 
-interface DropdownMenuShortcutProps extends React.HTMLAttributes<HTMLSpanElement> {}
+type DropdownMenuShortcutProps = React.HTMLAttributes<HTMLSpanElement>
 
 const DropdownMenuShortcut = React.forwardRef<HTMLSpanElement, DropdownMenuShortcutProps>(
   ({ className, ...props }, ref) => (
@@ -465,7 +496,7 @@ const DropdownMenuContent = React.forwardRef(
         ref={contentRef}
         data-dropdown-menu-content
         className={cn(
-          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background neobrutalism-shadow p-1",
+          "fixed z-50 min-w-[8rem] rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground p-1",
           className
         )}
         onClick={(e) => e.stopPropagation()}

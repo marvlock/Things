@@ -64,7 +64,7 @@ const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, CollapsibleTrigge
         type="button"
         onClick={() => onOpenChange(!open)}
         className={cn(
-          "flex w-full items-center justify-between bg-primary text-primary-foreground p-4 font-bold transition-colors hover:bg-primary/90 border-2 border-foreground rounded-lg neobrutalism-shadow",
+          "flex w-full items-center justify-between bg-primary text-primary-foreground p-4 font-bold transition-colors hover:bg-primary/90 border-2 border-foreground rounded-lg shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         {...props}
@@ -107,7 +107,7 @@ const CollapsibleContent = React.forwardRef<HTMLDivElement, CollapsibleContentPr
         )}
         {...props}
       >
-        <div className={cn("p-4 bg-background border-2 border-foreground border-t-0 rounded-b-lg neobrutalism-shadow mt-2", className)}>
+        <div className={cn("p-4 bg-background border-2 border-foreground border-t-0 rounded-b-lg shadow-[4px_4px_0_0] shadow-foreground mt-2", className)}>
           {children}
         </div>
       </div>

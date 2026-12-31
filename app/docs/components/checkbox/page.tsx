@@ -32,8 +32,7 @@ export default function CheckboxDocsPage() {
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
-export interface CheckboxProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "type"> {}
+export type CheckboxProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type">
 
 const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
   ({ className, checked, onChange, disabled, ...props }, ref) => {
@@ -70,7 +69,7 @@ const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(
         />
         <span
           className={cn(
-            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors neobrutalism-shadow-sm",
+            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors shadow-[2px_2px_0_0] shadow-foreground",
             isChecked && "bg-primary border-primary",
             disabled && "cursor-not-allowed"
           )}
@@ -138,7 +137,7 @@ const Checkbox = React.forwardRef(
         />
         <span
           className={cn(
-            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors neobrutalism-shadow-sm",
+            "flex h-5 w-5 items-center justify-center rounded-sm border-2 border-foreground bg-background transition-colors shadow-[2px_2px_0_0] shadow-foreground",
             isChecked && "bg-primary border-primary",
             disabled && "cursor-not-allowed"
           )}

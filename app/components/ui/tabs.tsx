@@ -85,7 +85,7 @@ const TabsList = React.forwardRef<
       }
     }}
     className={cn(
-      "inline-flex h-10 items-center justify-center rounded-md border-2 border-foreground bg-muted p-1 neobrutalism-shadow",
+      "inline-flex h-10 items-center justify-center rounded-md border-2 border-foreground bg-muted p-1 shadow-[4px_4px_0_0] shadow-foreground",
       className
     )}
     {...props}

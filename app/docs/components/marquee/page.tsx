@@ -28,6 +28,10 @@ export default function MarqueeDocsPage() {
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
+/** Kept in the component, so it works without any setup in your stylesheet. */
+const MARQUEE_KEYFRAMES =
+  "@keyframes marquee { to { transform: translateX(-50%) } } @keyframes marquee-right { from { transform: translateX(-50%) } to { transform: translateX(0) } }"
+
 interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode
   direction?: "left" | "right"
@@ -52,6 +56,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
         onMouseLeave={() => pauseOnHover && setIsPaused(false)}
         {...props}
       >
+        <style>{MARQUEE_KEYFRAMES}</style>
         <div
           className="flex"
           style={{
@@ -78,7 +83,7 @@ const Marquee = React.forwardRef<HTMLDivElement, MarqueeProps>(
 )
 Marquee.displayName = "Marquee"
 
-interface MarqueeItemProps extends React.HTMLAttributes<HTMLDivElement> {}
+type MarqueeItemProps = React.HTMLAttributes<HTMLDivElement>
 
 const MarqueeItem = React.forwardRef<HTMLDivElement, MarqueeItemProps>(
   ({ className, ...props }, ref) => (
@@ -97,6 +102,10 @@ export { Marquee, MarqueeItem }`}
 import * as React from "react"
 import { cn } from "@/lib/utils"
 
+// Kept in the component, so it works without any setup in your stylesheet.
+const MARQUEE_KEYFRAMES =
+  "@keyframes marquee { to { transform: translateX(-50%) } } @keyframes marquee-right { from { transform: translateX(-50%) } to { transform: translateX(0) } }"
+
 const Marquee = React.forwardRef(
   ({ children, direction = "left", speed = 50, pauseOnHover = false, className, ...props }, ref) => {
     const [isPaused, setIsPaused] = React.useState(false)
@@ -113,6 +122,7 @@ const Marquee = React.forwardRef(
         onMouseLeave={() => pauseOnHover && setIsPaused(false)}
         {...props}
       >
+        <style>{MARQUEE_KEYFRAMES}</style>
         <div
           className="flex"
           style={{

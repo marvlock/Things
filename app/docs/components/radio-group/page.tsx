@@ -68,7 +68,8 @@ const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
       onValueChange?.(newValue)
     }, [disabled, isControlled, onValueChange])
 
-    const groupName = name || React.useId()
+    const generatedId = React.useId()
+    const groupName = name || generatedId
 
     return (
       <RadioGroupContext.Provider value={{ value, onValueChange: handleValueChange, name: groupName }}>
@@ -137,9 +138,23 @@ const RadioGroupItem = React.forwardRef<HTMLInputElement, RadioGroupItemProps>(
 )
 RadioGroupItem.displayName = "RadioGroupItem"
 
+type RadioGroupIndicatorProps = React.HTMLAttributes<HTMLDivElement>
+
+const RadioGroupIndicator = React.forwardRef<HTMLDivElement, RadioGroupIndicatorProps>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      className={cn("h-2.5 w-2.5 rounded-full bg-foreground", className)}
+      {...props}
+    />
+  )
+)
+RadioGroupIndicator.displayName = "RadioGroupIndicator"
+
 export {
   RadioGroup,
   RadioGroupItem,
+  RadioGroupIndicator,
 }`}
             jsCode={`"use client"
 

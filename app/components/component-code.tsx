@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import { CodeBlock } from "./code-block"
 import { Button } from "./ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/app/components/ui/tabs"
@@ -96,6 +97,10 @@ export function ComponentCode({ tsCode, jsCode, usageTs, usageJs, filename }: Co
                     <CodeBlock code={`yarn dlx shadcn@latest add https://things.marvlock.com/registry/ui/${filename}.json`} language="bash" context={`Install command for ${filename} component`} />
                   </TabsContent>
                 </Tabs>
+                <p className="text-sm font-medium text-muted-foreground">
+                  Components use your project&apos;s colors. To get the Things colors, add the theme once.
+                  See <Link href="/docs/installation" className="font-bold text-foreground underline underline-offset-4">Installation</Link>.
+                </p>
               </div>
             ) : (
               <div className="space-y-6">

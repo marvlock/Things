@@ -48,7 +48,7 @@ const BreadcrumbLink = React.forwardRef<
   BreadcrumbLinkProps
 >(({ asChild, className, children, ...props }, ref) => {
   if (asChild && React.isValidElement(children)) {
-    return React.cloneElement(children as React.ReactElement, {
+    return React.cloneElement(children as React.ReactElement<Record<string, unknown>>, {
       className: cn("transition-colors hover:text-foreground", className),
       ref,
       ...props,

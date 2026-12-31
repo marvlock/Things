@@ -108,7 +108,7 @@ const NavigationMenuTrigger = React.forwardRef<HTMLButtonElement, NavigationMenu
         className={cn(
           "px-4 py-2 text-sm font-bold rounded-md border-2 border-transparent transition-colors flex items-center gap-1",
           isActive
-            ? "bg-primary text-primary-foreground border-foreground neobrutalism-shadow-sm"
+            ? "bg-primary text-primary-foreground border-foreground shadow-[2px_2px_0_0] shadow-foreground"
             : "hover:bg-muted",
           className
         )}
@@ -193,7 +193,7 @@ const NavigationMenuContent = React.forwardRef<HTMLDivElement, NavigationMenuCon
         ref={contentRef}
         data-navigation-menu-content
         className={cn(
-          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 neobrutalism-shadow",
+          "fixed z-50 rounded-md border-2 border-foreground bg-background p-6 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}

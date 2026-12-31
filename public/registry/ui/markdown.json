@@ -1,9 +1,10 @@
 {
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "markdown",
   "type": "registry:ui",
   "dependencies": [
-    "class-variance-authority",
     "clsx",
+    "react-markdown",
     "tailwind-merge"
   ],
   "files": [

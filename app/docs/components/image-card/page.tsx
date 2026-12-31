@@ -58,12 +58,13 @@ const ImageCard = React.forwardRef<HTMLDivElement, ImageCardProps>(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg border-2 border-foreground bg-card text-card-foreground neobrutalism-shadow overflow-hidden",
+          "rounded-lg border-2 border-foreground bg-card text-card-foreground shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}
       >
         <div className={cn("relative w-full overflow-hidden", getAspectRatioClass())}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
             alt={alt}
@@ -103,8 +104,10 @@ const ImageCardImage = React.forwardRef<HTMLImageElement, ImageCardImageProps>(
 
     return (
       <div className={cn("relative w-full overflow-hidden", getAspectRatioClass())}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           ref={ref}
+          alt=""
           className={cn("h-full w-full object-cover", className)}
           {...props}
         />
@@ -114,7 +117,7 @@ const ImageCardImage = React.forwardRef<HTMLImageElement, ImageCardImageProps>(
 )
 ImageCardImage.displayName = "ImageCardImage"
 
-interface ImageCardCaptionProps extends React.HTMLAttributes<HTMLDivElement> {}
+type ImageCardCaptionProps = React.HTMLAttributes<HTMLDivElement>
 
 const ImageCardCaption = React.forwardRef<HTMLDivElement, ImageCardCaptionProps>(
   ({ className, ...props }, ref) => (
@@ -155,7 +158,7 @@ const ImageCard = React.forwardRef(
       <div
         ref={ref}
         className={cn(
-          "rounded-lg border-2 border-foreground bg-card text-card-foreground neobrutalism-shadow overflow-hidden",
+          "rounded-lg border-2 border-foreground bg-card text-card-foreground shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}

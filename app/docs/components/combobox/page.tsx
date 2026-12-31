@@ -54,6 +54,10 @@ interface ComboboxContextValue {
   filteredOptions: ComboboxOption[]
   selectedIndex: number
   setSelectedIndex: (index: number) => void
+  placeholder: string
+  searchPlaceholder: string
+  listId: string
+  disabled: boolean
 }
 
 const ComboboxContext = React.createContext<ComboboxContextValue | undefined>(undefined)
@@ -85,12 +89,15 @@ interface ComboboxProps {
 
 const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
   ({ value: controlledValue, defaultValue = "", onValueChange, options, placeholder = "Select...", searchPlaceholder = "Search...", disabled = false, children, className, ...props }, ref) => {
+    const listId = React.useId()
     const [uncontrolledValue, setUncontrolledValue] = React.useState(defaultValue)
     const [open, setOpen] = React.useState(false)
     const [searchValue, setSearchValue] = React.useState("")
     const [selectedIndex, setSelectedIndex] = React.useState(-1)
     const containerRef = React.useRef<HTMLDivElement>(null)
     const listRef = React.useRef<HTMLDivElement>(null)
+
+    React.useImperativeHandle(ref, () => containerRef.current as HTMLDivElement)
 
     const isControlled = controlledValue !== undefined
     const value = isControlled ? controlledValue : uncontrolledValue
@@ -178,6 +185,10 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
         filteredOptions,
         selectedIndex,
         setSelectedIndex,
+        placeholder,
+        searchPlaceholder,
+        listId,
+        disabled,
       }}>
         <div ref={containerRef} className={cn("relative w-full", className)} {...props}>
           {children}
@@ -188,20 +199,37 @@ const Combobox = React.forwardRef<HTMLDivElement, ComboboxProps>(
 )
 Combobox.displayName = "Combobox"
 
-interface ComboboxTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+type ComboboxTriggerProps = React.ButtonHTMLAttributes<HTMLButtonElement>
 
 const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxTriggerProps>(
-  ({ className, children, ...props }, ref) => {
-    const { open, setOpen, value, options, placeholder } = useCombobox()
+  ({ className, children, disabled: triggerDisabled, onClick, onKeyDown, ...props }, ref) => {
+    const { open, setOpen, value, options, placeholder, listId, disabled } = useCombobox()
     const selectedOption = options.find(opt => opt.value === value)
+    const isDisabled = disabled || triggerDisabled
 
     return (
       <button
         ref={ref}
         type="button"
-        onClick={() => setOpen(!open)}
+        role="combobox"
+        aria-controls={listId}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        disabled={isDisabled}
+        onClick={(event) => {
+          onClick?.(event)
+          if (!event.defaultPrevented && !isDisabled) setOpen(!open)
+        }}
+        onKeyDown={(event) => {
+          onKeyDown?.(event)
+          if (event.defaultPrevented || isDisabled) return
+          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault()
+            setOpen(true)
+          }
+        }}
         className={cn(
-          "flex w-full items-center justify-between h-10 rounded-md border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+          "flex w-full items-center justify-between h-10 rounded-lg border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-all hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[2px_2px_0_0] shadow-foreground active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
           className
         )}
         {...props}
@@ -231,7 +259,7 @@ const ComboboxTrigger = React.forwardRef<HTMLButtonElement, ComboboxTriggerProps
 )
 ComboboxTrigger.displayName = "ComboboxTrigger"
 
-interface ComboboxContentProps extends React.HTMLAttributes<HTMLDivElement> {}
+type ComboboxContentProps = React.HTMLAttributes<HTMLDivElement>
 
 const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
   ({ className, children, ...props }, ref) => {
@@ -243,7 +271,7 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
       <div
         ref={ref}
         className={cn(
-          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg neobrutalism-shadow overflow-hidden",
+          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}
@@ -255,14 +283,14 @@ const ComboboxContent = React.forwardRef<HTMLDivElement, ComboboxContentProps>(
 )
 ComboboxContent.displayName = "ComboboxContent"
 
-interface ComboboxInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+type ComboboxInputProps = React.InputHTMLAttributes<HTMLInputElement>
 
 const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
-  ({ className, ...props }, ref) => {
-    const { searchValue, setSearchValue, setOpen } = useCombobox()
+  ({ className, placeholder, ...props }, ref) => {
+    const { searchValue, setSearchValue, setOpen, searchPlaceholder } = useCombobox()
 
     return (
-      <div className="p-2 border-b-2 border-foreground">
+      <div className="flex items-center border-b-2 border-foreground">
         <Input
           ref={ref}
           value={searchValue}
@@ -270,7 +298,11 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
             setSearchValue(e.target.value)
             setOpen(true)
           }}
-          className={className}
+          placeholder={placeholder || searchPlaceholder}
+          className={cn(
+            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 shadow-none",
+            className
+          )}
           {...props}
         />
       </div>
@@ -279,11 +311,11 @@ const ComboboxInput = React.forwardRef<HTMLInputElement, ComboboxInputProps>(
 )
 ComboboxInput.displayName = "ComboboxInput"
 
-interface ComboboxListProps extends React.HTMLAttributes<HTMLDivElement> {}
+type ComboboxListProps = React.HTMLAttributes<HTMLDivElement>
 
 const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxListProps>(
   ({ className, ...props }, ref) => {
-    const { filteredOptions, value, setValue, selectedIndex, setSelectedIndex } = useCombobox()
+    const { filteredOptions, value, setValue, selectedIndex, setSelectedIndex, listId } = useCombobox()
     const listRef = React.useRef<HTMLDivElement>(null)
 
     React.useImperativeHandle(ref, () => listRef.current as HTMLDivElement)
@@ -299,6 +331,9 @@ const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxListProps>(
     return (
       <div
         ref={listRef}
+        id={listId}
+        role="listbox"
+        aria-label="Options"
         className={cn("max-h-[300px] overflow-y-auto", className)}
         {...props}
       >
@@ -310,6 +345,8 @@ const ComboboxList = React.forwardRef<HTMLDivElement, ComboboxListProps>(
             <button
               key={option.value}
               type="button"
+              role="option"
+              aria-selected={isSelected}
               onClick={() => setValue(option.value)}
               className={cn(
                 "w-full text-left px-4 py-2 text-sm font-bold transition-colors",
@@ -467,7 +504,7 @@ const ComboboxTrigger = React.forwardRef(
         type="button"
         onClick={() => setOpen(!open)}
         className={cn(
-          "flex w-full items-center justify-between h-10 rounded-md border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+          "flex w-full items-center justify-between h-10 rounded-md border-2 border-foreground bg-background text-foreground px-3 py-2 text-sm font-bold transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         {...props}
@@ -507,7 +544,7 @@ const ComboboxContent = React.forwardRef(
       <div
         ref={ref}
         className={cn(
-          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg neobrutalism-shadow overflow-hidden",
+          "absolute z-50 w-full mt-2 border-2 border-foreground bg-background rounded-lg shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
           className
         )}
         {...props}

@@ -9,7 +9,7 @@ interface SelectContextValue {
   setOpen: (open: boolean) => void
   value?: string
   onValueChange?: (value: string) => void
-  triggerRef: React.RefObject<HTMLElement>
+  triggerRef: React.RefObject<HTMLElement | null>
   registerItem: (value: string, label: string) => void
   getLabel: (value: string) => string | undefined
 }
@@ -120,7 +120,7 @@ const SelectTrigger = React.forwardRef<HTMLButtonElement, SelectTriggerProps>(
         ref={localTriggerRef}
         onClick={handleClick}
         className={cn(
-          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 neobrutalism-shadow",
+          "flex h-10 w-full items-center justify-between rounded-md border-2 border-foreground bg-background px-3 py-2 text-sm font-bold ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         {...props}
@@ -191,7 +191,7 @@ const SelectContent = React.forwardRef<HTMLDivElement, SelectContentProps>(
         ref={contentRef}
         data-select-content
         className={cn(
-          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background neobrutalism-shadow",
+          "fixed z-50 min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground",
           className
         )}
         onMouseDown={(e) => e.stopPropagation()}
@@ -227,10 +227,10 @@ const SelectItem = React.forwardRef<HTMLButtonElement, SelectItemProps>(
   ({ className, value, children, ...props }, ref) => {
     const { value: selectedValue, onValueChange, registerItem } = useSelect()
     const isSelected = selectedValue === value
-    const labelRef = React.useRef<string>()
+    const labelRef = React.useRef<string | undefined>(undefined)
 
     React.useEffect(() => {
-      const label = typeof children === "string" ? children : (React.isValidElement(children) ? children.props?.children : null) || value
+      const label = typeof children === "string" ? children : (React.isValidElement<{ children?: string }>(children) ? children.props.children : null) || value
       labelRef.current = label
       registerItem(value, label)
     }, [value, children, registerItem])

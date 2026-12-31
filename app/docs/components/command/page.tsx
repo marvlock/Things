@@ -198,7 +198,7 @@ const Command = React.forwardRef<HTMLDivElement, CommandProps>(
 )
 Command.displayName = "Command"
 
-interface CommandDialogProps extends React.HTMLAttributes<HTMLDivElement> {}
+type CommandDialogProps = React.HTMLAttributes<HTMLDivElement>
 
 const CommandDialog = React.forwardRef<HTMLDivElement, CommandDialogProps>(
   ({ className, children, ...props }, ref) => {
@@ -221,7 +221,7 @@ const CommandDialog = React.forwardRef<HTMLDivElement, CommandDialogProps>(
         <div
           ref={ref}
           className={cn(
-            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background neobrutalism-shadow overflow-hidden",
+            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
             className
           )}
           onClick={(e) => e.stopPropagation()}
@@ -237,20 +237,23 @@ const CommandDialog = React.forwardRef<HTMLDivElement, CommandDialogProps>(
 )
 CommandDialog.displayName = "CommandDialog"
 
-interface CommandInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+type CommandInputProps = React.InputHTMLAttributes<HTMLInputElement>
 
 const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
   ({ className, ...props }, ref) => {
     const { searchValue, setSearchValue } = useCommand()
 
     return (
-      <div className="p-2 border-b-2 border-foreground">
+      <div className="flex items-center border-b-2 border-foreground">
         <Input
           ref={ref}
           value={searchValue}
           onChange={(e) => setSearchValue(e.target.value)}
           placeholder="Type a command or search..."
-          className={className}
+          className={cn(
+            "flex h-12 w-full rounded-none border-0 bg-transparent px-4 py-3 text-sm outline-none focus-visible:ring-0 shadow-none",
+            className
+          )}
           {...props}
         />
       </div>
@@ -259,22 +262,14 @@ const CommandInput = React.forwardRef<HTMLInputElement, CommandInputProps>(
 )
 CommandInput.displayName = "CommandInput"
 
-interface CommandListProps extends React.HTMLAttributes<HTMLDivElement> {}
+type CommandListProps = React.HTMLAttributes<HTMLDivElement>
 
 const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
   ({ className, ...props }, ref) => {
-    const { filteredItems, selectedIndex, setSelectedIndex } = useCommand()
+    const { filteredItems, selectedIndex, setSelectedIndex, setOpen } = useCommand()
     const listRef = React.useRef<HTMLDivElement>(null)
 
     React.useImperativeHandle(ref, () => listRef.current as HTMLDivElement)
-
-    if (filteredItems.length === 0) {
-      return (
-        <div className="p-8 text-sm text-muted-foreground text-center">
-          No results found.
-        </div>
-      )
-    }
 
     const groupedItems = React.useMemo(() => {
       const groups: Record<string, typeof filteredItems> = {}
@@ -287,6 +282,14 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
       })
       return groups
     }, [filteredItems])
+
+    if (filteredItems.length === 0) {
+      return (
+        <div className="p-8 text-sm text-muted-foreground text-center">
+          No results found.
+        </div>
+      )
+    }
 
     return (
       <div
@@ -301,7 +304,7 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
                 {groupName}
               </div>
             )}
-            {groupItems.map((item, index) => {
+            {groupItems.map((item) => {
               const globalIndex = filteredItems.indexOf(item)
               const isHighlighted = selectedIndex === globalIndex
 
@@ -335,7 +338,24 @@ const CommandList = React.forwardRef<HTMLDivElement, CommandListProps>(
 )
 CommandList.displayName = "CommandList"
 
-export { Command, CommandDialog, CommandInput, CommandList }`}
+type CommandEmptyProps = React.HTMLAttributes<HTMLDivElement>
+
+const CommandEmpty = React.forwardRef<HTMLDivElement, CommandEmptyProps>(
+  ({ className, ...props }, ref) => {
+    return (
+      <div
+        ref={ref}
+        className={cn("p-8 text-sm text-muted-foreground text-center", className)}
+        {...props}
+      >
+        No results found.
+      </div>
+    )
+  }
+)
+CommandEmpty.displayName = "CommandEmpty"
+
+export { Command, CommandDialog, CommandInput, CommandList, CommandEmpty }`}
             jsCode={`"use client"
 
 import * as React from "react"
@@ -486,7 +506,7 @@ const CommandDialog = React.forwardRef(
         <div
           ref={ref}
           className={cn(
-            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background neobrutalism-shadow overflow-hidden",
+            "relative z-50 w-full max-w-lg rounded-lg border-2 border-foreground bg-background shadow-[4px_4px_0_0] shadow-foreground overflow-hidden",
             className
           )}
           onClick={(e) => e.stopPropagation()}
