@@ -37,7 +37,7 @@ npm run check
 
 ## Deploy
 
-The site is a static export served by Cloudflare Workers. `npm run preview` builds it and serves it locally; `npm run deploy` publishes it.
+The site is a static export served by Cloudflare Workers. Cloudflare checks, builds and deploys every push to `main`. `npm run preview` builds the site and serves it locally.
 
 ## Repository guide
 
