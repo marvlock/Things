@@ -143,6 +143,10 @@ const blogPosts: Record<string, {
   },
 }
 
+export function generateStaticParams() {
+  return Object.keys(blogPosts).map((slug) => ({ slug }))
+}
+
 export default async function BlogPostPage({
   params,
 }: {

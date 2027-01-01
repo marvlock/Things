@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "things",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "things.marvlock.com", "custom_domain": true }],
+  "assets": { "directory": "out", "not_found_handling": "404-page" }
+}
