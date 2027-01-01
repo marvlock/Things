@@ -359,7 +359,7 @@ function MyComponent() {
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
-                  <BreadcrumbLink href="/docs/components">Components</BreadcrumbLink>
+                  <BreadcrumbLink href="/docs/components/accordion">Components</BreadcrumbLink>
                 </BreadcrumbItem>
                 <BreadcrumbSeparator />
                 <BreadcrumbItem>
