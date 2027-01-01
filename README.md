@@ -35,6 +35,10 @@ Before opening a pull request, run:
 npm run check
 ```
 
+## Deploy
+
+The site is a static export served by Cloudflare Workers. `npm run preview` builds it and serves it locally; `npm run deploy` publishes it.
+
 ## Repository guide
 
 See [AGENTS.md](./AGENTS.md) for architecture, accessibility, registry, and validation conventions used by human contributors and coding agents.
